@@ -879,7 +879,13 @@ button,input,select,textarea{font-family:inherit}
       let thai = stage === 'upload' ? 'ยังยืนยันการส่งงานไม่ได้' : 'ยังตรวจสอบข้อมูลไม่ได้';
       let message = stage === 'upload' ? 'ระบบยังยืนยันการส่งงานไม่ได้ กรุณาแจ้งคุณครูเพื่อตรวจสอบไฟล์ก่อนส่งซ้ำ' : 'กรุณาตรวจสอบการเชื่อมต่อแล้วลองใหม่ หากยังไม่ได้ โปรดแจ้งคุณครู';
       let button = 'รับทราบ · OK';
-      if (/Passenger Not Found|ไม่พบรายชื่อนักเรียน/.test(detail)) {
+      if (stage === 'verify' && /Verification Timeout/.test(detail)) {
+        title = 'Verification Delayed'; thai = 'ระบบใช้เวลาตรวจสอบนานกว่าปกติ';
+        message = 'เซิร์ฟเวอร์ยังไม่ตอบกลับภายใน 25 วินาที ข้อมูลที่กรอกยังอยู่ครบ กรุณากดลองตรวจสอบอีกครั้ง'; button = 'ลองอีกครั้ง · Try again';
+      } else if (stage === 'verify' && /Unknown action|Verification Response Invalid/.test(detail)) {
+        title = 'Service Unavailable'; thai = 'ระบบตรวจสอบยังไม่พร้อมใช้งาน';
+        message = 'กรุณาแจ้งคุณครูให้ตรวจสอบการอัปเดต Google Apps Script และลองใหม่อีกครั้ง';
+      } else if (/Passenger Not Found|ไม่พบรายชื่อนักเรียน/.test(detail)) {
         title = 'Passenger Not Found'; thai = 'ไม่พบข้อมูลผู้โดยสาร';
         message = 'กรุณาตรวจสอบรหัสนักเรียน ชื่อ-นามสกุล และห้องเรียนให้ตรงกับทะเบียนนักเรียน แล้วลองตรวจสอบอีกครั้ง'; button = 'ตรวจสอบอีกครั้ง · Try again';
       } else if (/Incorrect Flight|ห้องเรียนไม่ตรงกับรายวิชา|ไม่พบรายวิชา/.test(detail)) {
@@ -1147,6 +1153,28 @@ button,input,select,textarea{font-family:inherit}
       luggageStatus('idle', 'กรอกข้อมูลทั้ง 4 ช่อง แล้วกดตรวจสอบเพื่อปลดล็อกการแนบไฟล์');
       syncLuggageVerification();
     }
+    // Read-only verification: safe to retry after timeout. Never time out writes here.
+    async function readPassengerVerification(values) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+          body: JSON.stringify({action:'verifyPassenger', args:values}), signal:controller.signal
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        let json;
+        try { json = await res.json(); } catch (err) {
+          if (err.name === 'AbortError') throw err;
+          throw new Error('Verification Response Invalid');
+        }
+        if (!json || json.ok !== true) throw new Error(json && json.error || 'Verification Unavailable');
+        return json.data;
+      } catch (err) {
+        if (controller.signal.aborted || err.name === 'AbortError') throw new Error('Verification Timeout');
+        throw err;
+      } finally { clearTimeout(timer); }
+    }
     async function verifyLuggagePassenger() {
       if (luggageChecking || luggageUploading || luggageIsVerified()) return;
       const values = luggageValues();
@@ -1156,7 +1184,7 @@ button,input,select,textarea{font-family:inherit}
       luggageStatus('idle','กำลังตรวจสอบข้อมูลกับทะเบียนนักเรียน…');
       syncLuggageVerification();
       try {
-        const result = await callGas('verifyPassenger', values);
+        const result = await readPassengerVerification(values);
         if (request !== luggageVerifyGeneration || key !== luggageKey()) return;
         if (!result || result.verified !== true) throw new Error('ไม่สามารถยืนยันข้อมูลได้');
         luggageVerifiedKey = key;

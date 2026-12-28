@@ -222,6 +222,43 @@ button,input,select,textarea{font-family:inherit}
 }
 @media(max-width:350px){#terminal-screen .air-note{column-gap:7px}#terminal-screen .footer-credit span{font-size:12px}#terminal-screen .footer-motto{font-size:10px}}
 
+
+/* V6 — Flight Check-in only */
+#app main>#checkin-screen>.ci-shell{max-width:1120px;padding:clamp(15px,2.7vw,30px)!important;background:#fff}
+#checkin-screen .ci-back{display:flex;align-items:center;font-weight:700;cursor:pointer;margin-bottom:16px!important}
+#checkin-screen .ci-banner{min-height:204px;position:relative;isolation:isolate;overflow:hidden;border-radius:17px;display:flex;align-items:center;background:#193f53;padding:25px 28px}
+#checkin-screen .ci-art{position:absolute;z-index:-2;right:0;top:0;width:64%;height:100%;object-fit:cover;overflow:visible}
+#checkin-screen .ci-banner:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#193f53 0%,#193f53 36%,#193f53ee 40%,#193f5380 53%,transparent 71%);pointer-events:none}
+#checkin-screen .ci-banner-copy{position:relative;max-width:65%;color:#e5f0f2}
+#checkin-screen .ci-kicker{display:flex;align-items:center;gap:9px;letter-spacing:.11em;font-size:11px;font-weight:700;color:#f0d4a3}
+#checkin-screen .ci-kicker span{width:22px;height:1px;background:#e7c78f}
+#app main>#checkin-screen .ci-banner h2{font-size:clamp(29px,3.4vw,43px)!important;line-height:1.14;color:white!important;margin:11px 0 8px;letter-spacing:-.025em}
+#checkin-screen .ci-banner p{font-size:15px;line-height:1.5;margin:4px 0}
+#checkin-screen .ci-thai{font-family:'IBM Plex Sans Thai',sans-serif;font-weight:500}
+#checkin-screen .ci-counter-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 14px}
+#checkin-screen .ci-eyebrow{font-size:11px;letter-spacing:.13em;color:#6c858d;font-weight:800}
+#checkin-screen h3{font-size:22px;line-height:1.3;font-weight:800;color:#193f53;margin:3px 0}
+#checkin-screen .ci-counter-heading p,#checkin-screen .ci-manifest-head p,#checkin-screen .ci-action p{font-size:14px;color:#587380;margin:3px 0;line-height:1.5}
+#checkin-screen .ci-counter-sign{background:#f7edda;border:1px solid #ebd8b3;color:#745a33;font-size:11px;letter-spacing:.09em;font-weight:800;padding:9px 12px;border-radius:8px;white-space:nowrap}
+#checkin-screen .ci-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#checkin-screen .ci-field{padding:15px;border:1px solid #dfe9ec;border-radius:14px;background:#f6fafb;min-width:0}
+#checkin-screen .ci-field label{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:#193f53;margin-bottom:12px;line-height:1.3}
+#checkin-screen .ci-field label small{display:block;font-size:13px;color:#587380;font-weight:500;margin-top:3px}
+#checkin-screen .ci-step{flex:none;display:inline-grid;place-items:center;width:35px;height:35px;border-radius:9px;background:#e3eff1;color:#315e70;font-size:14px;font-weight:800}
+#checkin-screen .ci-select{position:relative}#checkin-screen .ci-select:after{content:'';position:absolute;right:17px;top:50%;width:8px;height:8px;border-bottom:2px solid #51798b;border-right:2px solid #51798b;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+#app #checkin-screen select{appearance:none;border:1px solid #d4e2e7!important;background:white!important;border-radius:11px!important;min-height:49px;padding:11px 34px 11px 12px!important;font-weight:600;color:#193f53;box-shadow:none!important;text-overflow:ellipsis}
+#checkin-screen .ci-manifest{margin-top:22px;border:1px solid #dfe9ec;border-radius:15px;overflow:hidden;background:#fff}
+#checkin-screen .ci-manifest-head{padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#edf4f5;border-bottom:1px solid #dfe9ec}
+#checkin-screen .ci-manifest-title{display:flex;align-items:center;gap:11px}#checkin-screen .ci-manifest-title h3{font-size:19px;margin:0}
+#checkin-screen .ci-legend{display:flex;align-items:center;flex-wrap:wrap;gap:11px;font-size:13px;font-weight:600;color:#385968}
+#checkin-screen .ci-legend span{display:flex;align-items:center;gap:5px}#checkin-screen .ci-legend i{width:8px;height:8px;background:#059669;border-radius:50%}#checkin-screen .ci-legend span:nth-child(2) i{background:#d97706}#checkin-screen .ci-legend span:nth-child(3) i{background:#e11d48}#checkin-screen .ci-legend span:nth-child(4) i{background:#475569}
+#checkin-screen #studentList{padding:10px 15px;min-height:68px}#checkin-screen #studentList:empty:before{content:'Select a flight to view passengers. · เลือกชั้นเรียนเพื่อแสดงรายชื่อ';display:block;text-align:center;padding:17px 8px;color:#587380;font-size:14px}
+#checkin-screen #studentList>div{border:1px solid #e4ecee!important;box-shadow:none!important;border-radius:11px!important;margin-bottom:7px!important;padding:10px 12px!important;min-width:0}
+#checkin-screen #studentList>div:nth-child(even){background:#f8fbfc!important}#checkin-screen #studentList>div>div:first-child{min-width:0}#checkin-screen #studentList>div>div:first-child span:last-child{overflow-wrap:anywhere;line-height:1.45;font-family:'IBM Plex Sans Thai',var(--air-font);font-weight:600}#checkin-screen #studentList .status-btn{min-width:54px;min-height:40px;border-radius:9px;font-size:15px;font-family:'IBM Plex Sans Thai',var(--air-font)}
+#checkin-screen .ci-action{border-top:1px dashed #b9cfd6;background:#f8fbfc;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,270px);align-items:center;gap:15px}#checkin-screen .ci-action.hidden{display:none!important}#checkin-screen .ci-action strong{font-size:17px;color:#193f53}#checkin-screen #saveBtn{padding:13px 16px;border-radius:11px;min-height:49px;font-size:17px;box-shadow:0 3px 8px #193f5320}#checkin-screen #saveBtn:disabled{opacity:.65;cursor:wait}
+#checkin-screen .ci-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px dashed #dce6e9;padding-top:13px;margin-top:20px;color:#637f8b;font-size:11px;letter-spacing:.06em}
+@media(max-width:767px){#checkin-screen .ci-banner{min-height:191px;padding:18px}#checkin-screen .ci-art{width:100%;right:0;opacity:.9}#checkin-screen .ci-banner:after{background:linear-gradient(90deg,#193f53 0%,#193f53f5 24%,#193f53df 53%,#193f5355 90%)}#checkin-screen .ci-banner-copy{max-width:78%}#checkin-screen .ci-kicker{font-size:10px}#checkin-screen .ci-banner p{font-size:13px}#checkin-screen .ci-fields{grid-template-columns:1fr;gap:9px}#checkin-screen .ci-counter-heading{margin-top:19px}#checkin-screen .ci-counter-heading h3{font-size:20px}#checkin-screen .ci-counter-sign{padding:7px;font-size:9px}#checkin-screen .ci-field{padding:12px}#checkin-screen .ci-manifest-head{padding:12px}#checkin-screen #studentList{padding:8px}#checkin-screen #studentList>div{padding:10px!important}#checkin-screen #studentList>div>div:last-child{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:5px}#checkin-screen #studentList .status-btn{min-width:0;width:100%;font-size:14px;padding:8px 3px}#checkin-screen .ci-action{grid-template-columns:1fr;padding:12px;gap:8px}#checkin-screen .ci-footer{font-size:10px;letter-spacing:0}}
+
 </style>
 </head>
 <body class="min-h-screen flex bg-[#f0f9ff]">
@@ -299,25 +336,37 @@ button,input,select,textarea{font-family:inherit}
   <footer class="air-note"><strong class="footer-brand">PLAB-PORT TO ENGLISH</strong><div class="footer-credit"><span>cr: Miss Chawanrat  Suriya ( Kru. Plab) | <wbr><span class="credit-thai" lang="th">นางสาวชวัลรัตน์  สุริยะ (ครูพลับ)</span></span></div><span class="footer-motto" lang="en">Learn · Explore · Grow</span></footer>
 </section>
 
-      <!-- SCREEN 2: CHECK-IN -->
-      <section id="checkin-screen" class="hidden fade-in space-y-4">
-        <div class="bg-white p-6 rounded-[2.5rem] shadow-lg border border-sky-100">
-          <button onclick="switchTab('terminal')" class="mb-4 text-sky-600 font-bold text-xs flex items-center">← Back to Terminal</button>
-          <div class="space-y-4 mb-8">
-            <select id="subject" onchange="loadClasses()" class="w-full p-4 bg-sky-50 border-0 rounded-2xl text-sky-900 font-semibold appearance-none shadow-inner">
-              <option value="">-- Select Destination --</option>
-            </select>
-            <select id="class" onchange="loadStudents()" class="w-full p-4 bg-sky-50 border-0 rounded-2xl text-sky-900 font-semibold appearance-none shadow-inner">
-              <option value="">-- Choose Flight --</option>
-            </select>
+      <!-- SCREEN 2: CHECK-IN — airport counter -->
+      <section id="checkin-screen" class="hidden fade-in">
+        <div class="ci-shell bg-white">
+          <button onclick="switchTab('terminal')" class="ci-back">← Back to Terminal</button>
+          <div class="ci-banner">
+            <div class="ci-banner-copy"><div class="ci-kicker"><span></span> CAPTAIN SERVICE · 01</div>
+              <h2>Flight Check-in</h2><p>Every passenger matters.</p><p class="ci-thai">เช็กชื่อผู้โดยสารก่อนออกเดินทาง</p>
+            </div><svg class="ci-art" viewBox="0 0 530 220" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="ci-window" x2="0" y2="1"><stop stop-color="#a7c9d2"/><stop offset="1" stop-color="#e3efed"/></linearGradient><linearGradient id="ci-desk" x2="0" y2="1"><stop stop-color="#f1e0b9"/><stop offset="1" stop-color="#d5b988"/></linearGradient></defs>
+<path fill="#dbe8e8" d="M0 0H530V220H0Z"/><path fill="url(#ci-window)" d="M0 0H530V151H0Z"/><circle cx="454" cy="35" r="22" fill="#f2d9a0" opacity=".9"/><path d="M0 112L69 77 124 106 207 70 264 108 361 85 450 103 530 81V151H0Z" fill="#95b4b4"/><path d="M0 129H530V151H0Z" fill="#7897a0"/><path d="M0 140H530" stroke="#e8efeb" stroke-width="2" stroke-dasharray="22 15"/><g stroke="#5a8190" stroke-width="4" opacity=".8"><path d="M80 0V151M205 0V151M330 0V151M455 0V151M0 65H530M0 151H530"/></g>
+<g stroke="#648b99" stroke-width="1.5" fill="#e7f1f1"><path d="M319 102Q307 100 294 105L268 112Q260 116 274 118H414L439 109L414 105L429 88H419L399 103Z"/><path d="M347 112L370 132H388L377 112Z"/><path d="M310 107H393" stroke-dasharray="4 4" stroke-width="3"/></g>
+<path d="M0 151H530V220H0Z" fill="#cadcdd"/><g stroke="#9eb7bb" stroke-width="1"><path d="M0 196H530M110 151L73 220M250 151V220M390 151L431 220"/></g>
+<g transform="translate(220 12)"><path d="M0 0H227Q234 0 234 7V35Q234 42 227 42H0Q-7 42-7 35V7Q-7 0 0 0Z" fill="#193f53" stroke="#52798a" stroke-width="1.5"/><rect x="5" y="6" width="32" height="30" rx="5" fill="#e8c78d"/><text x="21" y="26" fill="#193f53" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="16">01</text><text x="49" y="17" fill="#f6f1e4" font-family="sans-serif" font-size="11" letter-spacing="1.5">FLIGHT CHECK-IN</text><text x="49" y="31" fill="#a9d2cd" font-family="sans-serif" font-size="9" letter-spacing="1">CAPTAIN SERVICE</text><path d="M205 14l12 7-12 7m-8-7h20" stroke="#e8c78d" stroke-width="1.5" fill="none"/></g>
+<g stroke="#315a69" stroke-width="2" stroke-linejoin="round"><path d="M314 121Q300 108 301 92Q302 74 320 70Q340 68 347 85L348 109L341 122" fill="#385461"/><path d="M311 103Q303 97 308 89Q322 92 331 81Q342 89 341 99Q340 110 330 113V121H320V112Q315 109 311 103Z" fill="#f0cbb0"/><path d="M309 118L319 114L325 124L333 114L344 118Q355 121 359 146H295Q298 125 309 118Z" fill="#527f8c"/><path d="M319 115L325 124L332 115L330 138H320Z" fill="#fcf6e8"/><path d="M324 124L328 133L325 139L322 133Z" fill="#d9b980" stroke="none"/><path d="M314 98h2m15 0h2" stroke-linecap="round"/><path d="M320 105q4 3 8 0" fill="none" stroke-width="1.1"/><path d="M303 85Q323 73 345 85L341 75Q324 65 308 73Z" fill="#254d62"/><path d="M304 85Q324 88 345 85" stroke="#e9c584"/>
+<path d="M238 145H414V205Q414 210 409 210H243Q238 210 238 205Z" fill="url(#ci-desk)"/><path d="M238 158H414V171H238Z" fill="#f6e8cc" stroke="none"/><rect x="227" y="139" width="199" height="12" rx="4" fill="#f5e9cd"/><rect x="246" y="177" width="160" height="23" rx="4" fill="#254b60"/><path d="M262 184l10 5-10 4 3-5Z" fill="#e9c587" stroke="none"/><text x="281" y="193" fill="#f8ecd2" stroke="none" font-family="sans-serif" letter-spacing="1.8" font-size="11">PLAB-PORT</text><rect x="250" y="113" width="43" height="25" rx="3" fill="#254b60"/><rect x="255" y="118" width="33" height="15" rx="1" fill="#a5c4c7" stroke="none"/><path d="M271 138v4m-8 0h16" fill="none"/><path d="M375 133H397L403 139H369Z" fill="#8fb1b3"/>
+<g transform="translate(443 155)"><path d="M13 4V-12Q13-15 16-15H31Q34-15 34-12V4" fill="none" stroke-width="4"/><rect x="3" y="3" width="42" height="48" rx="8" fill="#8eb3af"/><path d="M13 12v30m11-30v30m11-30v30" stroke="#527f83" stroke-width="1.1"/><path d="M35 7l10 5-5 10-10-5Z" fill="#f8ebd0"/><circle cx="13" cy="53" r="3" fill="#315a69"/><circle cx="36" cy="53" r="3" fill="#315a69"/></g></g>
+</svg></div>
+          <div class="ci-counter-heading"><div><div class="ci-eyebrow">CHECK-IN COUNTER</div><h3>Prepare your flight</h3><p>เลือกรายวิชาและชั้นเรียนเพื่อเช็กชื่อนักเรียน</p></div><span class="ci-counter-sign">COUNTER 01</span></div>
+          <div class="ci-fields">
+            <div class="ci-field"><label for="subject"><span class="ci-step">01</span><span>Destination <small>รายวิชา</small></span></label><div class="ci-select"><select id="subject" onchange="loadClasses()" class="w-full"><option value="">-- Select Destination --</option></select></div></div>
+            <div class="ci-field"><label for="class"><span class="ci-step">02</span><span>Flight <small>ชั้นเรียน</small></span></label><div class="ci-select"><select id="class" onchange="loadStudents()" class="w-full"><option value="">-- Choose Flight --</option></select></div></div>
           </div>
-          <div id="studentList" class="space-y-3"></div>
-          <div id="actionArea" class="hidden mt-10">
-            <button id="saveBtn" onclick="submitAttendance()" class="w-full bg-sky-600 text-white py-5 rounded-3xl font-bold text-xl shadow-lg active:scale-95 transition-transform">Confirm Boarding</button>
+          <div class="ci-manifest">
+            <div class="ci-manifest-head"><div class="ci-manifest-title"><span class="ci-step">03</span><div><h3>Passenger Manifest</h3><p>รายชื่อและสถานะการเข้าเรียน</p></div></div><div class="ci-legend"><span><i></i>มา</span><span><i></i>สาย</span><span><i></i>ขาด</span><span><i></i>ลา</span></div></div>
+            <div id="studentList" class="space-y-3"></div>
+            <div id="actionArea" class="hidden ci-action"><div><strong>Ready for departure?</strong><p>ตรวจสอบสถานะก่อนยืนยันการเช็กชื่อ</p></div><button id="saveBtn" onclick="submitAttendance()" class="w-full bg-sky-600 text-white font-bold">Confirm Boarding</button></div>
           </div>
+          <div class="ci-footer"><span>PLAB-PORT · FLIGHT OPERATIONS</span><span>Have a wonderful flight.</span></div>
         </div>
-        </section>
-        <!-- SCREEN 3: LUGGAGE DROP -->
+      </section>
+      <!-- SCREEN 3: LUGGAGE DROP -->
       <section id="luggage-screen" class="hidden fade-in space-y-4">
         <div class="bg-white p-6 rounded-[2.5rem] shadow-lg border border-sky-100 text-center">
           <button onclick="switchTab('terminal')" class="mb-4 text-sky-600 font-bold text-xs flex items-center">← Back to Terminal</button>

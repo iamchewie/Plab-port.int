@@ -31,77 +31,136 @@
     .header-gradient { background: linear-gradient(135deg, #075985 0%, #0369a1 100%); }
     .fade-in { animation: fadeIn 0.3s ease-in-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  
+/* Plab-port | Airport-inspired visual refresh. Existing application logic retained. */
+:root{--navy:#153b53;--navy2:#244f67;--ink:#23465a;--muted:#627d8c;--sky:#e8f2f6;--gold:#e5c28d;--line:#dce8ed;--paper:#fff;--cream:#fbf4e8}
+body{background:#edf3f5!important;color:var(--ink);font-family:'Prompt','Noto Sans Thai',sans-serif}
+#app{min-width:0;scrollbar-color:#b3cbd5 transparent}
+#app main{max-width:1350px;margin:0 auto;padding:24px clamp(18px,3vw,42px) 105px}
+.ui-icon{width:22px;height:22px;display:inline-block;flex:none;vertical-align:middle}
+.air-sidebar{width:248px!important;flex:none;background:#fff!important;border-right:1px solid var(--line)!important;box-shadow:4px 0 30px #23465a08;z-index:10}
+.air-sidebar .brand{padding:30px 20px 23px;text-align:left;border-bottom:1px solid #e9f0f2}
+.brandmark{width:44px;height:44px;display:grid;place-items:center;color:#fff;background:var(--navy);border-radius:15px;margin-bottom:14px;box-shadow:0 5px 12px #153b5320;transform:rotate(-7deg)}
+.brandmark svg{width:25px;height:25px;transform:rotate(42deg)}
+.air-sidebar .brand h1{font-size:17px;line-height:1.4;color:var(--navy);font-weight:700}
+.air-sidebar .brand p{font-size:10px;color:#658391;line-height:1.55;margin-top:4px;letter-spacing:.04em}
+.air-sidebar nav{padding:20px 13px!important;display:flex;flex-direction:column;gap:5px}
+.nav-label{font:600 10px/1.5 'Prompt',sans-serif;letter-spacing:.15em;color:#8095a0;padding:0 13px;margin:0 0 6px}
+.air-sidebar nav button{font-size:12px;line-height:1.4;padding:13px 12px!important;gap:12px!important;text-align:left;color:#486879!important;font-weight:500!important;position:relative;border-radius:12px}
+.air-sidebar nav button:hover{background:#eef5f7!important}
+.air-sidebar nav button.is-current{background:#e6f0f4!important;color:#17465e!important;font-weight:600!important}
+.air-sidebar nav button.is-current:before{content:'';height:22px;width:3px;background:#c79e65;border-radius:4px;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.air-sidebar nav .ui-icon{width:19px;height:19px}
+.sidebar-foot{padding:16px!important;border-top:1px solid var(--line)!important}
+.sidebar-foot button{font-size:11px!important;letter-spacing:.02em!important;text-transform:none!important}
+.terminal-code{font-size:10px;color:#738c98;text-align:center;margin-top:14px;letter-spacing:.10em}
+.air-topbar{height:70px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 clamp(18px,3vw,42px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.topbar-location{display:flex;align-items:center;gap:10px;min-width:0}.topbar-location>.ui-icon{color:#527e92;width:21px;height:21px}.topbar-location small{display:block;font-size:10px;color:#6c8794;letter-spacing:.10em;text-transform:uppercase}.topbar-location strong{display:block;font-size:15px;color:var(--navy);line-height:1.4;font-weight:600}
+.terminal-pill{display:flex;align-items:center;gap:7px;border:1px solid #dce8e5;background:#f2f8f5;border-radius:999px;padding:7px 12px;font-size:11px;color:#376b5c;font-weight:500;white-space:nowrap}.terminal-pill:before{content:'';width:7px;height:7px;border-radius:50%;background:#619b80;box-shadow:0 0 0 3px #dcece3}
+#terminal-screen{display:flex;flex-direction:column;gap:24px}#terminal-screen.hidden{display:none}#terminal-screen>*{margin:0!important}
+.air-hero{isolation:isolate;position:relative;min-height:294px;overflow:hidden;border-radius:24px;background:#183d53;box-shadow:0 12px 30px #153b5314;display:flex;align-items:center;padding:36px clamp(22px,4vw,54px);color:#fff}
+.airport-art{position:absolute;right:0;top:0;width:75%;height:100%;z-index:-2}
+.air-hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#153b53 2%,#153b53 23%,#153b53e8 36%,#153b5360 61%,#153b5300 85%)}
+.hero-copy{max-width:55%;position:relative}.hero-kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#f1d5a8;display:flex;align-items:center;gap:8px;font-weight:600}.hero-kicker:before{content:'';width:22px;height:1px;background:#e5c28d}
+.hero-copy h2{font-size:clamp(30px,4vw,50px);line-height:1.1;letter-spacing:-.035em;font-weight:600;margin:15px 0 10px;color:#fff}.hero-copy p{font-size:13px;line-height:1.8;color:#e1edf0;margin:0 0 20px;max-width:340px}.hero-cta{display:inline-flex;align-items:center;gap:13px;background:#f4d9ac;color:#23465a;padding:11px 16px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 3px 8px #102b3c20}.hero-cta:hover{background:#fff0d2}.hero-cta .ui-icon{width:18px;height:18px}.hero-tag{position:absolute;bottom:16px;right:18px;color:#f4f8f9;font-size:10px;letter-spacing:.12em;text-shadow:0 1px 5px #153b53}
+.air-home-layout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:22px;align-items:start}.air-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 6px 20px #244f6708;min-width:0}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}.panel-heading h2{font-weight:600;font-size:19px;color:var(--navy);letter-spacing:-.02em}.panel-heading p{font-size:12px;color:var(--muted);margin-top:3px}.panel-index{font-size:10px;color:#8a7050;letter-spacing:.09em;white-space:nowrap}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.service-tile{border:1px solid #dfe9ed;border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;position:relative;padding:14px 12px 13px;background:#f9fcfd;text-align:left;min-height:111px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;color:var(--navy)}.service-tile.hidden{display:none}.service-tile:hover{transform:translateY(-2px);border-color:#aac5d1;box-shadow:0 5px 12px #153b5310}.service-tile:focus-visible,.hero-cta:focus-visible,.board-row:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #bd9256;outline-offset:3px}.service-tile .ui-icon{width:25px;height:25px}.service-tile .tile-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#e6f1f5;color:#3c7389;margin-bottom:10px}.service-tile strong{font-size:13px;font-weight:600;line-height:1.4}.service-tile small{font-size:11px;line-height:1.5;color:#67818e;margin-top:3px}.service-tile .tile-arrow{position:absolute;right:11px;top:19px;color:#829eaa;font-size:16px}.service-tile.ticket{background:#f8f2e7;border-color:#ecdfc8}.service-tile.ticket .tile-icon{background:#efdfc1;color:#896c43}.service-tile.ticket .tile-arrow{color:#a38358}.service-tile:nth-child(3n) .tile-icon{background:#e4efea;color:#527c70}
+.air-board{background:#183b50;color:white;border-radius:20px;padding:20px;box-shadow:0 8px 24px #153b5319;min-width:0}.board-title{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid #ffffff22}.board-title>div{min-width:0}.board-title h2{font-size:19px;line-height:1.2;font-weight:600;color:#fff;letter-spacing:.04em}.board-title p{font-size:11px;color:#b4cdd8;margin-top:5px}.board-title>.ui-icon{color:#e5c28d;width:25px;height:25px;transform:rotate(45deg)}.board-head,.board-row{display:grid;grid-template-columns:48px minmax(0,1fr) 76px;align-items:center;gap:9px}.board-head{padding:13px 0 7px;color:#b2c7d0;font-size:9px;letter-spacing:.10em}.board-row{width:100%;border-top:1px solid #ffffff19;padding:14px 0;text-align:left;color:#fff}.board-row:hover{background:#ffffff0a}.gate-code{font-family:ui-monospace,monospace;font-size:13px;font-weight:600;color:#f2d49e}.board-course{font-size:12px;font-weight:500;line-height:1.35}.board-course small{display:block;color:#b6ccd5;font-size:10px;font-weight:400;margin-top:3px}.board-state{font-size:9px;line-height:1.25;letter-spacing:.025em;font-weight:600;color:#b9e6ce;display:flex;align-items:center;gap:4px}.board-state:before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}.board-state.soon{color:#efd29c}.board-more{width:100%;display:flex;justify-content:space-between;align-items:center;color:#e9d2a9;font-size:11px;padding:13px 0 0;border-top:1px solid #ffffff22;text-align:left}.board-more:hover{color:white}.air-note{border-top:1px dashed #c5d5dc;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#708995;font-size:11px;padding:12px 0 0}.air-note span:last-child{text-align:right}
+/* Other screens retain their fields and application behavior. */
+#app main>section:not(#terminal-screen)>div:first-child{border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:0 6px 24px #153b530a!important;padding:clamp(19px,3vw,34px)!important;max-width:1050px;margin-left:auto;margin-right:auto}
+#app main>section:not(#terminal-screen) h2{font-size:23px!important;color:var(--navy)!important;line-height:1.4}
+#app main>section:not(#terminal-screen) button[onclick="switchTab('terminal')"]{font-size:12px;color:#52798a!important;margin-bottom:20px}
+.screen-emblem{width:55px;height:55px;border-radius:16px;display:grid;place-items:center;background:#e7f1f5;color:#3e7086;margin:0 auto 12px!important}.screen-emblem .ui-icon{width:29px;height:29px}
+#app main input:not([type=file]),#app main select,#app main textarea{border:1px solid #dce8ed!important;box-shadow:none!important;border-radius:11px!important;min-height:44px}
+#app main input:focus,#app main textarea:focus,#app main select:focus{outline:2px solid #85afc0;outline-offset:1px}
+#app main button.bg-sky-600,#app main a.bg-sky-600{background:#245c75!important}#app main button.bg-sky-600:hover,#app main a.bg-sky-600:hover{background:#18465e!important}
+#bp-card-area>div:first-child{border-radius:20px!important;border-color:#a6c0cd!important;background:linear-gradient(140deg,#173b51,#234e66,#102e43)!important}
+.air-mobile{background:#fff!important;border-top:1px solid var(--line)!important;border-radius:18px 18px 0 0!important;max-width:none!important;padding:7px 4px max(8px,env(safe-area-inset-bottom))!important}.air-mobile button{color:#5c7c8c!important;min-width:0;gap:3px;border-radius:9px;padding:5px 0}.air-mobile button .ui-icon{width:21px;height:21px}.air-mobile button span{font-size:9px!important;letter-spacing:0!important;font-weight:500!important;white-space:nowrap}.air-mobile button.is-current{background:#e8f2f5;color:#17465e!important}
+@media(min-width:768px){.air-mobile{display:none!important}}
+@media(max-width:1100px){.air-home-layout{grid-template-columns:minmax(0,1fr)}.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.air-hero{min-height:275px}.air-board{padding:22px}.board-head,.board-row{grid-template-columns:70px minmax(0,1fr) 105px}.board-course{font-size:13px}}
+@media(max-width:767px){.air-topbar{height:61px}.topbar-location strong{font-size:14px}.terminal-pill{font-size:10px;padding:6px 9px}#app main{padding:15px 13px 100px}#terminal-screen{gap:16px}.air-hero{padding:24px 20px;min-height:250px;border-radius:18px}.airport-art{width:100%;opacity:.9}.air-hero:before{background:linear-gradient(90deg,#153b53f5 0%,#153b53d9 38%,#153b5366 70%,#153b5311)}.hero-copy{max-width:84%}.hero-copy h2{font-size:34px}.hero-copy p{font-size:12px;max-width:240px}.hero-kicker{font-size:9px;letter-spacing:.10em}.hero-tag{font-size:8px}.air-panel,.air-board{border-radius:17px;padding:16px}.air-home-layout{gap:16px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.panel-heading h2,.board-title h2{font-size:18px}.panel-heading p{font-size:11px}.service-tile{min-height:105px}.board-head,.board-row{grid-template-columns:48px minmax(0,1fr) 85px}.air-note{font-size:10px}}
+@media(min-width:1250px){.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.service-tile{min-height:121px}.service-grid:has(#lobby-checkin-btn.hidden) .service-tile:nth-child(5){grid-column:span 2}}
+@media(min-width:768px) and (max-width:1100px){.service-grid:has(#lobby-checkin-btn.hidden) .service-tile:nth-child(5){grid-column:span 2}}
+@media(max-width:767px){.service-grid:has(#lobby-checkin-btn.hidden) .service-tile:nth-child(5){grid-column:span 2}.hero-tag{display:none}}
+@media(min-width:1101px) and (max-width:1249px){.service-grid:has(#lobby-checkin-btn.hidden) .service-tile:nth-child(5){grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){.fade-in,.animate-pulse{animation:none!important}.service-tile{transition:none}.service-tile:hover{transform:none}}
+
   </style>
 </head>
 <body class="min-h-screen flex bg-[#f0f9ff]">
 
   <!-- SIDEBAR NAVIGATION (FOR PC) -->
-  <aside class="w-64 bg-white border-r border-sky-100 flex flex-col hidden md:flex h-screen sticky top-0">
-    <div class="p-8 text-center border-b border-sky-50">
-      <div class="text-3xl mb-2">✈️</div>
-      <h1 class="text-lg font-bold text-sky-900">Plab-port to English</h1>
-      <p class="text-[10px] text-sky-400 uppercase tracking-widest leading-tight">Where Every Lesson is a New Destination</p>
-    </div>
-    
-    <nav class="flex-1 p-6 space-y-2 overflow-y-auto">
-      <button onclick="switchTab('terminal')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all">🏛️ Main Terminal</button>
-      <button onclick="switchTab('checkin')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all">🛫 Flight Check-in</button>
-      <button onclick="switchTab('luggage')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all">📦 Luggage Drop</button>
-      <button onclick="switchTab('passenger-login')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all">📊 My Boarding Pass</button>
-      <button onclick="switchTab('library')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all">📚 Duty Free Library</button>
-      <button onclick="switchTab('flightplan')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all">🗺️ Flight Plan</button>
-      <button onclick="switchTab('skylounge')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all">💬 Sky Lounge</button>
+  <aside class="air-sidebar w-64 bg-white border-r border-sky-100 flex flex-col hidden md:flex h-screen sticky top-0">
+    <div class="brand"><div class="brandmark"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c-1 0-2 1-2 3v5l-7 4v2l7-2v4l-2 2v2l4-1 4 1v-2l-2-2v-4l7 2v-2l-7-4V5c0-2-1-3-2-3z"/></svg></div><h1>Plab-port to English</h1><p>Where Every Lesson is a New Destination</p></div>
+    <nav aria-label="Airport navigation" class="flex-1 p-6 overflow-y-auto"><p class="nav-label">AIRPORT SERVICES</p>
+      <button onclick="switchTab('terminal')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v10m14-10v10M3 20h18M9 20v-6h6v6M9 10h6"/></svg> Main Terminal</button>
+      <button onclick="switchTab('checkin')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M4 13l4 2 12-8c1.5-1 .4-3-1.2-2.4l-5 2.4-5-3-2 1 3 4-4 3-3-1z"/></svg> Flight Check-in</button>
+      <button onclick="switchTab('luggage')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V4h6v3M9 11v6m6-6v6M8 21v1m8-1v1"/></svg> Luggage Drop</button>
+      <button onclick="switchTab('passenger-login')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v2m0 3v1m0 3v1M6 12h5"/></svg> My Boarding Pass</button>
+      <button onclick="switchTab('library')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14M6 9h3m6 0h3M6 13h3m6 0h3"/></svg> Duty Free Library</button>
+      <button onclick="switchTab('flightplan')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/><path d="m11 10 2 2 5-4"/></svg> Flight Plan</button>
+      <button onclick="switchTab('skylounge')" class="w-full flex items-center gap-3 p-3 text-sky-900 font-bold hover:bg-sky-50 rounded-xl transition-all"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H8l-5 2 1.5-5A8 8 0 1 1 20 11zM8 11h.01m4 0h.01m4 0h.01"/></svg> Sky Lounge</button>
     </nav>
 
-    <div class="p-6 border-t border-sky-50">
+    <div class="sidebar-foot p-6 border-t border-sky-50">
       <button id="btn-login-captain" onclick="openCaptainPortal()" class="w-full py-3 bg-sky-50 text-sky-600 rounded-xl text-xs font-bold uppercase tracking-tighter hover:bg-sky-100 transition-all flex items-center justify-center gap-2">
-        👩‍✈️ Captain’s Portal
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4zM6 10v4c3 3 9 3 12 0v-4M8 19h8M12 17v4"/></svg> Captain’s Portal
       </button>
       <button id="btn-logout-captain" onclick="logoutCaptain()" class="hidden w-full py-3 bg-sky-900 text-white rounded-xl text-xs font-bold uppercase tracking-tighter hover:bg-black transition-all flex flex-col items-center gap-1 shadow-lg border-2 border-sky-400 animate-pulse">
         <span>✨Welcome back, Captain Chewy!✨</span>
         <span class="text-[8px] opacity-60">End of flight (Logout)</span>
       </button>
+      <p class="terminal-code">PLAB-PORT • ENGLISH TERMINAL</p>
     </div>
   </aside>
 
   <div id="app" class="flex-1 h-screen overflow-y-auto">
     <!-- HEADER -->
-    <header class="header-gradient p-8 text-white text-center rounded-b-[3rem] shadow-xl mb-6 relative">
-      <div class="text-4xl mb-2">✈️</div>
-      <h1 class="text-2xl font-bold tracking-tight">Plab-port to English</h1>
-      <p class="text-sky-100 text-[10px] mt-1 uppercase tracking-widest font-light italic">Where Every Lesson is a New Destination</p>
-    </header>
+    <header class="air-topbar"><div class="topbar-location"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v10m14-10v10M3 20h18M9 20v-6h6v6M9 10h6"/></svg><div><small>Plab-port to English</small><strong id="current-screen-label">Main Terminal</strong></div></div><span class="terminal-pill">Terminal 2 · 2569</span></header>
 
     <main class="px-4 pb-24">
       <!-- SCREEN 1: TERMINAL -->
-      <section id="terminal-screen" class="fade-in space-y-6">
-        <div class="bg-white p-8 rounded-[2.5rem] shadow-lg border border-sky-100 text-center">
-          <h2 class="text-xl font-bold text-sky-900 mb-2">Main Terminal</h2>
-          <p class="text-sky-500 text-sm mb-6">Please select your service, passengers.</p>
-          <div class="grid grid-cols-2 gap-4">
-            <div onclick="switchTab('passenger-login')" class="bg-gradient-to-br from-sky-500 to-sky-600 text-white p-6 rounded-3xl border-2 border-transparent hover:border-sky-300 transition-all cursor-pointer shadow-md col-span-2 flex items-center justify-center gap-3">
-              <div class="text-3xl">🎫</div>
-              <div class="font-bold text-base">My Boarding Pass (เช็กผลการเรียน & เกรด)</div>
-            </div>
-            <div id="lobby-checkin-btn" onclick="switchTab('checkin')" class="hidden bg-sky-50 p-6 rounded-3xl border-2 border-transparent hover:border-sky-400 transition-all cursor-pointer">
-              <div class="text-3xl mb-2">🛫</div>
-              <div class="font-bold text-sky-900">Check-in</div>
-            </div>
-            <div onclick="switchTab('luggage')" class="bg-sky-50 p-6 rounded-3xl border-2 border-transparent hover:border-sky-400 transition-all cursor-pointer">
-              <div class="text-3xl mb-2">📦</div>
-              <div class="font-bold text-sky-900">Luggage</div>
-            </div>
-            <div onclick="switchTab('flightplan')" class="bg-sky-50 p-6 rounded-3xl border-2 border-transparent hover:border-sky-400 transition-all cursor-pointer">
-              <div class="text-3xl mb-2">🗺️</div>
-              <div class="font-bold text-sky-900">Flight Plan</div>
-            </div>
-            <div onclick="switchTab('skylounge')" class="bg-sky-50 p-6 rounded-3xl border-2 border-transparent hover:border-sky-400 transition-all cursor-pointer">
-              <div class="text-3xl mb-2">💬</div>
-              <div class="font-bold text-sky-900">Sky Lounge</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section id="terminal-screen" class="fade-in">
+  <div class="air-hero"><svg class="airport-art" viewBox="0 0 790 380" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="skyHero" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#79b5cf"/><stop offset=".64" stop-color="#d7e9eb"/><stop offset="1" stop-color="#f9e6ca"/></linearGradient>
+ <linearGradient id="floorHero" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#dbe6e5"/><stop offset="1" stop-color="#a8c3ce"/></linearGradient>
+ <linearGradient id="bodyHero" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#c0d5db"/></linearGradient>
+ <linearGradient id="shadeHero"><stop stop-color="#13394f"/><stop offset=".45" stop-color="#13394f" stop-opacity=".25"/><stop offset="1" stop-color="#13394f" stop-opacity="0"/></linearGradient>
+ <pattern id="runwayHero" width="86" height="22" patternUnits="userSpaceOnUse"><rect width="35" height="3" y="9" fill="#f9f7ee" opacity=".85"/></pattern>
+</defs>
+<rect width="790" height="380" fill="url(#skyHero)"/>
+<circle cx="635" cy="94" r="48" fill="#fff3cf" opacity=".85"/>
+<g fill="#f8fbf8" opacity=".82"><path d="M260 95q18-22 40-9 15-34 48-9 24-13 43 18z"/><path d="M535 145q19-18 37-8 17-27 42-6 24-9 38 14z"/><path d="M660 53q15-15 29-7 20-21 41 7z"/></g>
+<path d="M0 214 100 202 161 208 230 193 296 207 369 196 420 208 480 200 550 209 630 198 710 203 790 191V280H0Z" fill="#91b5b6"/>
+<path d="M0 230H790V274H0z" fill="#a0b6b7"/><path d="M0 244H790V266H0z" fill="#879fa7"/><path d="M0 244H790V266H0z" fill="url(#runwayHero)"/>
+<!-- parked airliner -->
+<g transform="translate(274 101)" stroke="#416b80" stroke-width="1.8" stroke-linejoin="round">
+ <path d="m348 85 39-63 22-1 3 70-15 13z" fill="#356b86"/><path d="m377 52 29-19 1 13-36 25z" fill="#d7b981" stroke="none"/>
+ <path d="m324 110 66 16 30-12-65-15z" fill="#e5e9e5"/>
+ <path d="M34 98q12-20 44-20h253q39 1 72 17l-9 10q-35 12-79 13H70Q35 118 23 109q-5-5 11-11Z" fill="url(#bodyHero)"/>
+ <path d="M35 98 48 90l22-2-5 10z" fill="#2a5267"/>
+ <path d="M75 110h272q26-1 48-7" fill="none" stroke="#c19f62" stroke-width="3"/>
+ <path d="m173 107 92 53 38-2-59-51z" fill="#d9e6e8"/><path d="m265 160 38-2-7-7-29 3z" fill="#40738a"/>
+ <ellipse cx="235" cy="138" rx="24" ry="10" fill="#9cbac4"/><ellipse cx="253" cy="138" rx="6" ry="9" fill="#4d7486"/>
+ <g fill="#496c7b" stroke="none"><rect x="89" y="91" width="6" height="7" rx="2.5"/><rect x="102" y="91" width="6" height="7" rx="2.5"/><rect x="115" y="91" width="6" height="7" rx="2.5"/><rect x="128" y="91" width="6" height="7" rx="2.5"/><rect x="141" y="91" width="6" height="7" rx="2.5"/><rect x="154" y="91" width="6" height="7" rx="2.5"/><rect x="167" y="91" width="6" height="7" rx="2.5"/><rect x="180" y="91" width="6" height="7" rx="2.5"/><rect x="193" y="91" width="6" height="7" rx="2.5"/><rect x="206" y="91" width="6" height="7" rx="2.5"/><rect x="219" y="91" width="6" height="7" rx="2.5"/><rect x="232" y="91" width="6" height="7" rx="2.5"/><rect x="245" y="91" width="6" height="7" rx="2.5"/><rect x="258" y="91" width="6" height="7" rx="2.5"/><rect x="271" y="91" width="6" height="7" rx="2.5"/><rect x="284" y="91" width="6" height="7" rx="2.5"/><rect x="297" y="91" width="6" height="7" rx="2.5"/><rect x="310" y="91" width="6" height="7" rx="2.5"/><rect x="323" y="91" width="6" height="7" rx="2.5"/></g><g stroke="#4b626b" stroke-width="3"><path d="M76 117v13m245-13v13"/><circle cx="76" cy="132" r="4" fill="#344f5d"/><circle cx="321" cy="132" r="4" fill="#344f5d"/></g></g>
+<!-- terminal glazing and ceiling -->
+<path d="M0 0H790V29L0 62Z" fill="#d9e6e8"/><path d="M0 58 790 25v8L0 71z" fill="#7897a6"/>
+<g stroke="#527b8d" stroke-width="7" opacity=".85"><path d="M275 0v283M451 0v283M628 0v283M782 0v283"/><path d="M0 155h790" stroke-width="4"/></g>
+<path d="M0 273H790V380H0Z" fill="url(#floorHero)"/><path d="M0 273H790" stroke="#52788b" stroke-width="7"/>
+<g stroke="#779ba9" stroke-opacity=".45" stroke-width="1.4"><path d="M0 306H790M0 347H790M350 273 280 380m160-107 44 107m50-107 160 107m-450-107-210 107"/></g>
+<!-- overhead airport wayfinding -->
+<g transform="translate(515 0)"><path d="M40 0v37m166-37v37" stroke="#466c7e" stroke-width="3"/><rect x="0" y="34" width="246" height="43" rx="6" fill="#193e54" stroke="#769aa9" stroke-width="1.5"/><path d="M16 56h19m-7-7 7 7-7 7" fill="none" stroke="#ead09a" stroke-width="2" stroke-linecap="round"/><text x="47" y="52" fill="#fff6e3" font-size="9" font-family="Arial" letter-spacing="2">DEPARTURES</text><text x="47" y="66" fill="white" font-size="12" font-family="Arial" font-weight="700">GATES  01 – 07</text><path d="M205 47h16m-8-8v16" stroke="#e7c78b" stroke-width="1.5" transform="rotate(-35 213 47)"/></g>
+<!-- row of terminal seats -->
+<g transform="translate(445 279)" stroke="#527589" stroke-width="2"><path d="M0 38h191m-174 0-8 36m157-36 9 36" fill="none" stroke-width="4"/><g fill="#719aab"><rect width="56" height="39" x="0" y="0" rx="8"/><rect width="56" height="39" x="65" y="0" rx="8"/><rect width="56" height="39" x="130" y="0" rx="8"/></g><path d="M-2 33h61m4 0h61m4 0h61" stroke="#d7e4e6" stroke-width="9" stroke-linecap="round"/></g>
+<!-- carry-on and travel tag -->
+<g transform="translate(675 260)" stroke="#345d72" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="39" cy="100" rx="43" ry="8" fill="#6a919e" opacity=".35" stroke="none"/><path d="M24 31V5h28v26" fill="none" stroke-width="4"/><rect x="22" y="3" width="32" height="7" rx="3" fill="#345d72"/><rect x="7" y="29" width="66" height="66" rx="12" fill="#e6bf91"/><rect x="14" y="34" width="52" height="55" rx="8" fill="#f2d4ae" stroke="none"/><path d="M27 38v43m14-43v43m14-43v43" stroke="#bd9874" stroke-width="1.5"/><circle cx="18" cy="96" r="5" fill="#345d72"/><circle cx="62" cy="96" r="5" fill="#345d72"/><path d="m52 29 12 10-10 14-12-9z" fill="#fcf4de"/><path d="m48 42 7 5" stroke="#7195a5" stroke-width="1.4"/></g>
+<rect width="790" height="380" fill="url(#shadeHero)"/>
+</svg><div class="hero-copy"><div class="hero-kicker">Plab-port to English</div><h2>Welcome aboard,<br>Passenger!</h2><p>Where every lesson is a new destination.<br>พร้อมออกเดินทางสู่โลกแห่งภาษาอังกฤษแล้วหรือยัง?</p><button type="button" class="hero-cta" onclick="switchTab('flightplan')"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c-1 0-2 1-2 3v5l-7 4v2l7-2v4l-2 2v2l4-1 4 1v-2l-2-2v-4l7 2v-2l-7-4V5c0-2-1-3-2-3z"/></svg> Explore your flight <span aria-hidden="true">→</span></button></div><span class="hero-tag">THE ENGLISH LEARNING TERMINAL</span></div>
+  <div class="air-home-layout"><section class="air-panel" aria-label="Airport services"><div class="panel-heading"><div><h2>Airport Services</h2><p>เลือกบริการที่ต้องการ</p></div><span class="panel-index">TERMINAL / 02</span></div><div class="service-grid"><button type="button"  onclick="switchTab('passenger-login')" class="service-tile ticket"><span class="tile-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v2m0 3v1m0 3v1M6 12h5"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span><strong>My Boarding Pass</strong><small>ตรวจสอบคะแนนและผลการเรียน</small></button><button type="button"  onclick="switchTab('flightplan')" class="service-tile "><span class="tile-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/><path d="m11 10 2 2 5-4"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span><strong>Flight Plan</strong><small>เข้าสู่ห้องเรียนออนไลน์</small></button><button type="button"  onclick="switchTab('luggage')" class="service-tile "><span class="tile-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V4h6v3M9 11v6m6-6v6M8 21v1m8-1v1"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span><strong>Luggage Drop</strong><small>ส่งงานและการบ้าน</small></button><button type="button"  onclick="switchTab('library')" class="service-tile "><span class="tile-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14M6 9h3m6 0h3M6 13h3m6 0h3"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span><strong>Duty Free Library</strong><small>คลังสื่อและแบบฝึกหัด</small></button><button type="button"  onclick="switchTab('skylounge')" class="service-tile "><span class="tile-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H8l-5 2 1.5-5A8 8 0 1 1 20 11zM8 11h.01m4 0h.01m4 0h.01"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span><strong>Sky Lounge</strong><small>พูดคุยและสอบถามคุณครู</small></button><button type="button" id="lobby-checkin-btn" onclick="switchTab('checkin')" class="service-tile hidden"><span class="tile-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M4 13l4 2 12-8c1.5-1 .4-3-1.2-2.4l-5 2.4-5-3-2 1 3 4-4 3-3-1z"/></svg></span><span class="tile-arrow" aria-hidden="true">↗</span><strong>Flight Check-in</strong><small>เช็กชื่อเข้าเรียน • Captain</small></button></div></section>
+  <section class="air-board" aria-label="Departure board"><div class="board-title"><div><h2>DEPARTURES</h2><p>Online classrooms · ห้องเรียนออนไลน์</p></div><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c-1 0-2 1-2 3v5l-7 4v2l7-2v4l-2 2v2l4-1 4 1v-2l-2-2v-4l7 2v-2l-7-4V5c0-2-1-3-2-3z"/></svg></div><div class="board-head"><span>GATE</span><span>DESTINATION</span><span>STATUS</span></div><button type="button" onclick="switchTab('flightplan')" class="board-row"><span class="gate-code">M.4</span><span class="board-course">Core English<small>ภาษาอังกฤษพื้นฐาน 2</small></span><span class="board-state ">BOARDING</span></button><button type="button" onclick="switchTab('flightplan')" class="board-row"><span class="gate-code">M.5</span><span class="board-course">Core English<small>ภาษาอังกฤษพื้นฐาน 4</small></span><span class="board-state ">BOARDING</span></button><button type="button" onclick="switchTab('flightplan')" class="board-row"><span class="gate-code">M.6</span><span class="board-course">Core English<small>ภาษาอังกฤษพื้นฐาน 6</small></span><span class="board-state soon">COMING SOON</span></button><button class="board-more" type="button" onclick="switchTab('flightplan')">View all 7 gates <span aria-hidden="true">→</span></button></section></div>
+  <footer class="air-note"><span>PLAB-PORT TO ENGLISH</span><span>Learn · Explore · Grow</span></footer>
+</section>
 
       <!-- SCREEN 2: CHECK-IN -->
       <section id="checkin-screen" class="hidden fade-in space-y-4">
@@ -125,7 +184,7 @@
       <section id="luggage-screen" class="hidden fade-in space-y-4">
         <div class="bg-white p-6 rounded-[2.5rem] shadow-lg border border-sky-100 text-center">
           <button onclick="switchTab('terminal')" class="mb-4 text-sky-600 font-bold text-xs flex items-center">← Back to Terminal</button>
-          <div class="text-3xl mb-2">📦</div>
+          <div class="screen-emblem"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V4h6v3M9 11v6m6-6v6M8 21v1m8-1v1"/></svg></div>
           <h2 class="text-xl font-bold text-sky-900 mb-6">Luggage Check-in</h2>
           
           <div class="space-y-4 text-left">
@@ -166,7 +225,7 @@
       <section id="passenger-login-screen" class="hidden fade-in space-y-4">
         <div class="bg-white p-6 rounded-[2.5rem] shadow-lg border border-sky-100">
           <button onclick="switchTab('terminal')" class="mb-4 text-sky-600 font-bold text-xs flex items-center">← Back to Terminal</button>
-          <div class="text-3xl mb-2 text-center">🎫</div>
+          <div class="screen-emblem"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v2m0 3v1m0 3v1M6 12h5"/></svg></div>
           <h2 class="text-xl font-bold text-sky-900 mb-1 text-center">My Boarding Pass & Academic Report</h2>
           <p class="text-sky-400 text-[10px] text-center uppercase tracking-widest mb-6">Select term, flight & enter ID to check final grade</p>
 
@@ -247,7 +306,7 @@
       <section id="library-screen" class="hidden fade-in space-y-4">
         <div class="bg-white p-6 rounded-[2.5rem] shadow-lg border border-sky-100">
           <button onclick="switchTab('terminal')" class="mb-4 text-sky-600 font-bold text-xs flex items-center">← Back to Terminal</button>
-          <div class="text-3xl mb-1 text-center">📚</div>
+          <div class="screen-emblem"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14M6 9h3m6 0h3M6 13h3m6 0h3"/></svg></div>
           <h2 class="text-xl font-bold text-sky-900 mb-1 text-center">Duty Free Library</h2>
           <p class="text-sky-400 text-[10px] text-center uppercase tracking-widest mb-4">Select term & course category</p>
 
@@ -373,7 +432,7 @@
       <section id="flightplan-screen" class="hidden fade-in space-y-4">
         <div class="bg-white p-6 rounded-[2.5rem] shadow-lg border border-sky-100">
           <button onclick="switchTab('terminal')" class="mb-4 text-sky-600 font-bold text-xs flex items-center">← Back to Terminal</button>
-          <div class="text-3xl mb-2 text-center">🗺️</div>
+          <div class="screen-emblem"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/><path d="m11 10 2 2 5-4"/></svg></div>
           <h2 class="text-xl font-bold text-sky-900 mb-1 text-center">Interactive Flight Plan</h2>
           <p class="text-sky-400 text-[10px] text-center uppercase tracking-widest mb-6">Select your gate to enter online classroom</p>
 
@@ -478,7 +537,7 @@
       <section id="skylounge-screen" class="hidden fade-in space-y-4">
         <div class="bg-white p-6 rounded-[2.5rem] shadow-lg border border-sky-100">
           <button onclick="switchTab('terminal')" class="mb-4 text-sky-600 font-bold text-xs flex items-center">← Back to Terminal</button>
-          <div class="text-3xl mb-2 text-center">💬</div>
+          <div class="screen-emblem"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H8l-5 2 1.5-5A8 8 0 1 1 20 11zM8 11h.01m4 0h.01m4 0h.01"/></svg></div>
           <h2 class="text-xl font-bold text-sky-900 mb-1 text-center">Sky Lounge Discussion</h2>
           <p class="text-sky-400 text-[10px] text-center uppercase tracking-widest mb-6">Share your thoughts & Ask your Captain</p>
 
@@ -498,29 +557,29 @@
     </main>
 
     <!-- MOBILE NAVIGATION BAR -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-sky-100 px-1 py-2 flex justify-around items-center rounded-t-[2rem] shadow-[0_-10px_20px_rgba(0,0,0,0.08)] z-50">
+    <nav aria-label="Mobile airport navigation" class="air-mobile md:hidden fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-sky-100 px-1 py-2 flex justify-around items-center rounded-t-[2rem] shadow-[0_-10px_20px_rgba(0,0,0,0.08)] z-50">
       <button onclick="switchTab('terminal')" class="text-sky-900 flex flex-col items-center flex-1">
-        <span class="text-base">🏛️</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v10m14-10v10M3 20h18M9 20v-6h6v6M9 10h6"/></svg>
         <span class="text-[8px] font-bold uppercase mt-0.5">Terminal</span>
       </button>
       <button onclick="switchTab('passenger-login')" class="text-sky-900 flex flex-col items-center flex-1">
-        <span class="text-base">🎫</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v2m0 3v1m0 3v1M6 12h5"/></svg>
         <span class="text-[8px] font-bold uppercase mt-0.5">Pass</span>
       </button>
       <button onclick="switchTab('luggage')" class="text-sky-900 flex flex-col items-center flex-1">
-        <span class="text-base">📦</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V4h6v3M9 11v6m6-6v6M8 21v1m8-1v1"/></svg>
         <span class="text-[8px] font-bold uppercase mt-0.5">Luggage</span>
       </button>
       <button onclick="switchTab('flightplan')" class="text-sky-900 flex flex-col items-center flex-1">
-        <span class="text-base">🗺️</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/><path d="m11 10 2 2 5-4"/></svg>
         <span class="text-[8px] font-bold uppercase mt-0.5">Plan</span>
       </button>
       <button onclick="switchTab('library')" class="text-sky-900 flex flex-col items-center flex-1">
-        <span class="text-base">📚</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14M6 9h3m6 0h3M6 13h3m6 0h3"/></svg>
         <span class="text-[8px] font-bold uppercase mt-0.5">Library</span>
       </button>
       <button onclick="switchTab('skylounge')" class="text-sky-900 flex flex-col items-center flex-1">
-        <span class="text-base">💬</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H8l-5 2 1.5-5A8 8 0 1 1 20 11zM8 11h.01m4 0h.01m4 0h.01"/></svg>
         <span class="text-[8px] font-bold uppercase mt-0.5">Lounge</span>
       </button>
     </nav>
@@ -883,5 +942,22 @@
       }
     }
   </script>
+<script>
+(function(){
+  const titles={'terminal':'Main Terminal','checkin':'Flight Check-in','luggage':'Luggage Drop','passenger-login':'My Boarding Pass','library':'Duty Free Library','flightplan':'Flight Plan','skylounge':'Sky Lounge'};
+  const originalSwitchTab=window.switchTab;
+  function syncNavigation(){
+    const current=Object.keys(titles).find(key=>!document.getElementById(key+'-screen').classList.contains('hidden'))||'terminal';
+    document.getElementById('current-screen-label').textContent=titles[current];
+    document.querySelectorAll('.air-sidebar nav button,.air-mobile button').forEach(btn=>{
+      const selected=btn.getAttribute('onclick')==="switchTab('"+current+"')";
+      btn.classList.toggle('is-current',selected);
+      if(selected)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
+    });
+  }
+  window.switchTab=function(tab){originalSwitchTab(tab);syncNavigation();document.getElementById('app').scrollTop=0;};
+  syncNavigation();
+})();
+</script>
 </body>
 </html>

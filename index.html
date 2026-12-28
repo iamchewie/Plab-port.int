@@ -307,6 +307,12 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:1000px){#luggage-screen .ld-layout{grid-template-columns:1fr}#luggage-screen .ld-tag-art{height:95px}#luggage-screen .ld-tag{display:block}#luggage-screen .ld-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){#luggage-screen .ld-banner{min-height:190px;padding:18px}#luggage-screen .ld-art{width:100%;opacity:.9}#luggage-screen .ld-banner:after{background:linear-gradient(90deg,#193f53 0%,#193f53f5 24%,#193f53df 52%,#193f5355 90%)}#luggage-screen .ld-copy{max-width:83%}#luggage-screen .ld-copy p{font-size:13px}#luggage-screen .ld-kicker{font-size:10px}#luggage-screen .ld-heading h3{font-size:20px}#luggage-screen .ld-sign{font-size:9px;padding:7px}#luggage-screen .ld-panel,#luggage-screen .ld-tag{padding:12px}#luggage-screen .ld-fields{grid-template-columns:1fr;gap:10px}#luggage-screen .ld-action{grid-template-columns:1fr;gap:8px;padding:12px}#luggage-screen .ld-footer{font-size:10px;letter-spacing:0}}
 </style>
+<style>
+/* V8.4 — Airport service alerts, independent of backend. */
+#airport-alert{position:fixed;inset:0;margin:auto;padding:0;border:1px solid #d6e3e7;background:white;color:#193f53;border-radius:25px;width:min(450px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;box-shadow:0 24px 80px #112f4650;font-family:var(--air-font);box-sizing:border-box}
+#airport-alert::backdrop{background:#16374c99;backdrop-filter:blur(6px)}
+#airport-alert[open]{animation:ad-in .22s ease-out}#airport-alert .aa-art{height:138px;background:linear-gradient(110deg,#193f53,#36677a);position:relative;overflow:hidden;display:flex;align-items:center;padding:20px 23px;color:#f5dca9}#airport-alert .aa-art svg{position:absolute;right:0;top:0;width:62%;height:100%}#airport-alert .aa-art strong{display:block;font-size:12px;letter-spacing:.09em;line-height:1.7;max-width:none;white-space:nowrap}#airport-alert .aa-art small{display:block;font-size:11px;color:#d9e8ec;letter-spacing:.08em;margin-top:5px}#airport-alert .aa-body{padding:24px 25px 20px}#airport-alert .aa-label{display:inline-flex;align-items:center;gap:7px;background:#fbefd9;border:1px solid #ead6ad;color:#815b25;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.08em}#airport-alert .aa-label:before{content:'!';display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:15px;height:15px;font-size:11px}#airport-alert h2{font-size:clamp(23px,5vw,29px);line-height:1.2;letter-spacing:-.02em;margin:12px 0 6px;font-weight:800;color:#193f53}#airport-alert h3{font-family:'IBM Plex Sans Thai',sans-serif;font-size:18px;font-weight:600;line-height:1.5;margin:0 0 9px;color:#244f67}#airport-alert p{font-size:15px;line-height:1.65;color:#506b77;overflow-wrap:anywhere;margin:0 0 18px}#airport-alert .aa-button{display:block;width:100%;min-height:48px;border:0;border-radius:11px;background:#245b70;color:#fff;font:700 16px var(--air-font);cursor:pointer;padding:12px;box-sizing:border-box}#airport-alert .aa-button:hover{background:#193f53}#airport-alert .aa-button:focus-visible{outline:3px solid #d5b77a;outline-offset:3px}#airport-alert .ad-foot{padding:12px 25px} @media(max-width:480px){#airport-alert .aa-body{padding:19px}#airport-alert .aa-art{height:115px;padding:16px}#airport-alert .ad-foot{padding:11px 19px}}@media(prefers-reduced-motion:reduce){#airport-alert[open]{animation:none}}
+</style>
 </head>
 <body class="min-h-screen flex bg-[#f0f9ff]">
 
@@ -848,7 +854,45 @@ button,input,select,textarea{font-family:inherit}
       <div class="ad-actions"><button type="button" class="ad-primary" onclick="resetToHome()">Back to Terminal →</button></div></div><div class="ad-foot"><span>LEARN · EXPLORE · GROW</span><span class="ad-barcode" aria-hidden="true"></span></div></div>
   </div>
 
+<dialog id="airport-alert" aria-labelledby="aa-title" aria-describedby="aa-message">
+  <div class="aa-art"><div><strong>PLAB-PORT<br>PASSENGER SERVICE</strong><small id="aa-service">SERVICE NOTICE</small></div>
+  <svg viewBox="0 0 270 140" fill="none" aria-hidden="true"><path d="M0 102H270M0 107H270M31 0V102M119 0V102M208 0V102" stroke="#b4d0d5" stroke-opacity=".25" stroke-width="3"/><path d="M15 81C38 22 99 20 144 43S218 63 252 21" stroke="#f2d4a0" stroke-opacity=".8" stroke-width="2" stroke-dasharray="4 6"/><g transform="translate(65 26) rotate(-9 32 43)"><rect x="0" y="0" width="63" height="89" rx="7" fill="#244c61" stroke="#b5d0d6" stroke-width="2"/><path d="M8 1V88" stroke="#93b4bf"/><circle cx="34" cy="35" r="17" stroke="#f0d6a3" stroke-width="1.6"/><ellipse cx="34" cy="35" rx="8" ry="17" stroke="#f0d6a3" stroke-width="1.3"/><path d="M17 35H51M22 25H46M22 45H46M19 65H49M24 72H44" stroke="#f0d6a3" stroke-width="1.6" stroke-linecap="round"/></g><g transform="translate(112 61) rotate(9 48 24)"><rect x="0" y="0" width="96" height="49" rx="5" fill="#f8eed8" stroke="#b9a57d" stroke-width="1.5"/><path d="M70 4V45" stroke="#aabbb8" stroke-dasharray="3 3"/><path d="M10 10H48M10 17H36M10 35H55M10 40H38" stroke="#71939e" stroke-width="2" stroke-linecap="round"/><path d="M52 13l3 7 11 5-1 3-11-3-1 7-3-1-1-8-8-5 1-3 9 3z" fill="#315c70"/><path d="M76 8V40M79 8V40M83 8V40M87 8V40M90 8V40" stroke="#557887" stroke-width="1.2"/></g><circle cx="219" cy="35" r="24" fill="#f4d49d" stroke="#fff1d6" stroke-width="3"/><path d="M219 23V38" stroke="#795627" stroke-width="4" stroke-linecap="round"/><circle cx="219" cy="46" r="2.5" fill="#795627"/></svg></div>
+  <div class="aa-body"><span class="aa-label">PLEASE CHECK</span><h2 id="aa-title">Passenger Not Found</h2><h3 id="aa-thai">ไม่พบข้อมูลผู้โดยสาร</h3><p id="aa-message"></p><button type="button" class="aa-button" id="aa-close" autofocus>ตรวจสอบอีกครั้ง · Try again</button></div>
+  <div class="ad-foot"><span>PLAB-PORT · SERVICE DESK</span><span class="ad-barcode" aria-hidden="true"></span></div>
+</dialog>
   <script>
+    // Airport alert uses textContent only; browser-native alert is not used.
+    function airportAlert(title, thai, message, service = 'SERVICE NOTICE', button = 'รับทราบ · OK') {
+      const dialog = document.getElementById('airport-alert');
+      document.getElementById('aa-title').textContent = title;
+      document.getElementById('aa-thai').textContent = thai;
+      document.getElementById('aa-message').textContent = message;
+      document.getElementById('aa-service').textContent = service;
+      document.getElementById('aa-close').textContent = button;
+      if (!dialog.open) dialog.showModal();
+      document.getElementById('aa-close').focus();
+    }
+    document.getElementById('aa-close').addEventListener('click', () => document.getElementById('airport-alert').close());
+    function luggageNotice(err, stage) {
+      const detail = String(err && err.message || err || '');
+      let title = stage === 'upload' ? 'Luggage Not Confirmed' : 'Verification Unavailable';
+      let thai = stage === 'upload' ? 'ยังยืนยันการส่งงานไม่ได้' : 'ยังตรวจสอบข้อมูลไม่ได้';
+      let message = stage === 'upload' ? 'ระบบยังยืนยันการส่งงานไม่ได้ กรุณาแจ้งคุณครูเพื่อตรวจสอบไฟล์ก่อนส่งซ้ำ' : 'กรุณาตรวจสอบการเชื่อมต่อแล้วลองใหม่ หากยังไม่ได้ โปรดแจ้งคุณครู';
+      let button = 'รับทราบ · OK';
+      if (/Passenger Not Found|ไม่พบรายชื่อนักเรียน/.test(detail)) {
+        title = 'Passenger Not Found'; thai = 'ไม่พบข้อมูลผู้โดยสาร';
+        message = 'กรุณาตรวจสอบรหัสนักเรียน ชื่อ-นามสกุล และห้องเรียนให้ตรงกับทะเบียนนักเรียน แล้วลองตรวจสอบอีกครั้ง'; button = 'ตรวจสอบอีกครั้ง · Try again';
+      } else if (/Incorrect Flight|ห้องเรียนไม่ตรงกับรายวิชา|ไม่พบรายวิชา/.test(detail)) {
+        title = 'Incorrect Flight'; thai = 'รายวิชาหรือห้องเรียนไม่ถูกต้อง';
+        message = 'กรุณาเลือกรายวิชาและห้องเรียนให้ตรงกับข้อมูลการเรียนของตนเอง'; button = 'ตรวจสอบอีกครั้ง · Try again';
+      } else if (/กรุณากรอก/.test(detail)) {
+        title = 'Incomplete Details'; thai = 'กรอกข้อมูลไม่ครบ'; message = detail; button = 'กลับไปกรอกข้อมูล';
+      } else if (/อ่านไฟล์ไม่สำเร็จ|ยกเลิกการอ่านไฟล์|ไฟล์ว่าง|ข้อมูลไฟล์ไม่ถูกต้อง|ไม่พบชื่อไฟล์/.test(detail)) {
+        title = 'Check Your Luggage'; thai = 'กรุณาตรวจสอบไฟล์งาน'; message = 'ไม่สามารถอ่านไฟล์งานได้ กรุณาเลือกไฟล์ที่ถูกต้องแล้วลองใหม่'; button = 'กลับไปตรวจสอบไฟล์';
+      }
+      luggageStatus('error', message);
+      airportAlert(title, thai, message, 'BAGGAGE SERVICE · 02', button);
+    }
     // ==========================================
     // ใส่ URL เว็บแอป (/exec) ของโปรเจกต์ kruplab eng ตรงนี้ค่ะ
     // ==========================================
@@ -880,7 +924,7 @@ button,input,select,textarea{font-family:inherit}
         closeCaptainPortal();
         showSuccess('Identity Verified', 'Welcome back, Captain Chewy!✨');
         setTimeout(() => { resetToHome(); switchTab('terminal'); }, 1500);
-      } else { alert("❌ Access Denied!"); document.getElementById('captain-pass').value = ''; }
+      } else { airportAlert('Access Denied', 'รหัสผ่านไม่ถูกต้อง', 'กรุณาตรวจสอบรหัสผ่านสำหรับ Captain’s Portal แล้วลองใหม่', 'CREW ACCESS', 'ลองอีกครั้ง · Try again'); document.getElementById('captain-pass').value = ''; }
     }
 
     function logoutCaptain() { document.getElementById('logout-modal').classList.remove('hidden'); }
@@ -1064,7 +1108,7 @@ button,input,select,textarea{font-family:inherit}
         ]);
         showSuccess('Check-in Successful!', 'Enjoy your flight. ✨');
       } catch (err) {
-        alert('บันทึกไม่สำเร็จ: ' + err.message);
+        airportAlert('Boarding Not Confirmed', 'ยังยืนยันการบันทึกไม่ได้', 'กรุณาตรวจสอบ Attendance_Logs ก่อนบันทึกซ้ำ: ' + err.message, 'FLIGHT OPERATIONS');
         btn.disabled = false; btn.innerHTML = 'Confirm Boarding';
       }
     }
@@ -1106,7 +1150,7 @@ button,input,select,textarea{font-family:inherit}
     async function verifyLuggagePassenger() {
       if (luggageChecking || luggageUploading || luggageIsVerified()) return;
       const values = luggageValues();
-      if (values.some(v => !v)) { luggageStatus('error','กรุณากรอกรหัสนักเรียน ชื่อ-นามสกุล รายวิชา และห้องเรียนให้ครบ'); return; }
+      if (values.some(v => !v)) { luggageNotice('กรุณากรอกรหัสนักเรียน ชื่อ-นามสกุล รายวิชา และห้องเรียนให้ครบ', 'verify'); return; }
       const key = JSON.stringify(values), request = ++luggageVerifyGeneration;
       luggageChecking = true;
       luggageStatus('idle','กำลังตรวจสอบข้อมูลกับทะเบียนนักเรียน…');
@@ -1120,7 +1164,7 @@ button,input,select,textarea{font-family:inherit}
       } catch (err) {
         if (request !== luggageVerifyGeneration) return;
         luggageVerifiedKey = null;
-        luggageStatus('error', 'ตรวจสอบไม่สำเร็จ: ' + err.message + ' กรุณาตรวจสอบข้อมูลแล้วลองใหม่');
+        luggageNotice(err, 'verify');
       } finally {
         if (request === luggageVerifyGeneration) { luggageChecking = false; syncLuggageVerification(); }
       }
@@ -1138,7 +1182,7 @@ button,input,select,textarea{font-family:inherit}
       function fail(err) {
         luggageUploading = false; btn.textContent = 'Load Luggage';
         invalidateLuggageVerification();
-        luggageStatus('error','ส่งงานไม่สำเร็จ: ' + err.message);
+        luggageNotice(err, 'upload');
       }
       reader.onerror = () => fail(new Error('อ่านไฟล์ไม่สำเร็จ กรุณาเลือกไฟล์ใหม่'));
       reader.onabort = () => fail(new Error('ยกเลิกการอ่านไฟล์'));
@@ -1254,14 +1298,14 @@ button,input,select,textarea{font-family:inherit}
       const cls = document.getElementById('lounge-class').value.trim();
       const msg = document.getElementById('lounge-msg').value.trim();
 
-      if (!name || !msg) return alert('Please enter your name and message! ☁️');
+      if (!name || !msg) return airportAlert('Incomplete Details', 'กรอกข้อมูลไม่ครบ', 'กรุณากรอกชื่อและข้อความก่อนโพสต์', 'SKY LOUNGE');
 
       try {
         await callGas('postSkyLounge', [name, cls, msg]);
         document.getElementById('lounge-msg').value = '';
         loadLoungePosts();
       } catch (err) {
-        alert('โพสต์ไม่สำเร็จ: ' + err.message);
+        airportAlert('Post Not Confirmed', 'ยังยืนยันการโพสต์ไม่ได้', 'กรุณาตรวจสอบข้อความใน Sky Lounge ก่อนส่งซ้ำ', 'SKY LOUNGE');
       }
     }
 
@@ -1270,16 +1314,16 @@ button,input,select,textarea{font-family:inherit}
       const subjectTab = document.getElementById('bp-subject-tab').value;
       const stuId = document.getElementById('bp-stu-id').value.trim();
 
-      if (!subjectTab) return alert('Please select a subject / กรุณาเลือกรายวิชา!');
-      if (!stuId) return alert('Please enter Student ID / กรุณากรอกรหัสนักเรียน!');
+      if (!subjectTab) return airportAlert('Select Your Flight', 'กรุณาเลือกรายวิชา', 'เลือกรายวิชาที่ต้องการตรวจสอบผลการเรียน', 'BOARDING PASS');
+      if (!stuId) return airportAlert('Student ID Required', 'กรุณากรอกรหัสนักเรียน', 'ตรวจสอบรหัสนักเรียนก่อนดำเนินการ', 'BOARDING PASS');
 
       const cardArea = document.getElementById('bp-card-area');
       cardArea.classList.add('hidden');
 
       try {
         const res = await callGas('getBoardingPassData', [term, subjectTab, stuId]);
-        if (!res) return alert('❌ ไม่ได้รับข้อมูลตอบกลับจากระบบ');
-        if (res.error) return alert('❌ ' + res.error);
+        if (!res) return airportAlert('Service Unavailable', 'ไม่ได้รับข้อมูลตอบกลับ', 'กรุณาลองใหม่อีกครั้ง หากยังไม่ได้ โปรดแจ้งคุณครู', 'BOARDING PASS');
+        if (res.error) return airportAlert('Boarding Pass Unavailable', 'ไม่สามารถแสดงผลการเรียนได้', 'กรุณาตรวจสอบข้อมูลที่กรอกหรือสอบถามคุณครู', 'BOARDING PASS');
 
         document.getElementById('bp-name').innerText = res.student.name;
         document.getElementById('bp-id-code').innerText = res.student.id;
@@ -1301,7 +1345,7 @@ button,input,select,textarea{font-family:inherit}
 
         cardArea.classList.remove('hidden');
       } catch (err) {
-        alert('❌ เกิดข้อผิดพลาดฝั่งระบบ: ' + err.message);
+        airportAlert('Service Unavailable', 'ยังไม่สามารถโหลดผลการเรียนได้', 'กรุณาลองใหม่อีกครั้ง หากยังไม่ได้ โปรดแจ้งคุณครู', 'BOARDING PASS');
       }
     }
   </script>

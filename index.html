@@ -259,6 +259,23 @@ button,input,select,textarea{font-family:inherit}
 #checkin-screen .ci-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px dashed #dce6e9;padding-top:13px;margin-top:20px;color:#637f8b;font-size:11px;letter-spacing:.06em}
 @media(max-width:767px){#checkin-screen .ci-banner{min-height:191px;padding:18px}#checkin-screen .ci-art{width:100%;right:0;opacity:.9}#checkin-screen .ci-banner:after{background:linear-gradient(90deg,#193f53 0%,#193f53f5 24%,#193f53df 53%,#193f5355 90%)}#checkin-screen .ci-banner-copy{max-width:78%}#checkin-screen .ci-kicker{font-size:10px}#checkin-screen .ci-banner p{font-size:13px}#checkin-screen .ci-fields{grid-template-columns:1fr;gap:9px}#checkin-screen .ci-counter-heading{margin-top:19px}#checkin-screen .ci-counter-heading h3{font-size:20px}#checkin-screen .ci-counter-sign{padding:7px;font-size:9px}#checkin-screen .ci-field{padding:12px}#checkin-screen .ci-manifest-head{padding:12px}#checkin-screen #studentList{padding:8px}#checkin-screen #studentList>div{padding:10px!important}#checkin-screen #studentList>div>div:last-child{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:5px}#checkin-screen #studentList .status-btn{min-width:0;width:100%;font-size:14px;padding:8px 3px}#checkin-screen .ci-action{grid-template-columns:1fr;padding:12px;gap:8px}#checkin-screen .ci-footer{font-size:10px;letter-spacing:0}}
 
+
+/* Passenger verification — Luggage Drop only */
+#luggage-screen .ld-verify{background:#edf4f5;border:1px solid #d4e4e7;border-radius:14px;padding:15px;display:grid;gap:12px}
+#luggage-screen .ld-verify .ld-panel-head{margin:0}
+#luggage-screen .ld-verify button{font:inherit;font-weight:800;background:#245b70;color:white;border-radius:10px;padding:12px 16px;min-height:46px;transition:background .2s}
+#luggage-screen .ld-verify button:hover:not(:disabled){background:#193f53}
+#luggage-screen .ld-verify button:disabled,#luggage-screen #uploadBtn:disabled{opacity:.55;cursor:not-allowed}
+#luggage-screen .ld-verify-status{font-size:14px;color:#496675;line-height:1.5;overflow-wrap:anywhere}
+#luggage-screen .ld-verify[data-state=verified]{background:#edf7f1;border-color:#bbd9cb}
+#luggage-screen .ld-verify[data-state=verified] .ld-verify-status{color:#23634c}
+#luggage-screen .ld-verify[data-state=error]{background:#fff4eb;border-color:#eed4bd}
+#luggage-screen .ld-verify[data-state=error] .ld-verify-status{color:#9b4428}
+#luggage-screen .ld-tag[data-locked=true] .ld-upload{background:#f2f0e9;opacity:.7}
+#luggage-screen .ld-tag[data-locked=true] input{cursor:not-allowed}
+#luggage-screen .ld-lock-note{font-size:13px;color:#745a33;line-height:1.5;margin:8px 0}
+#luggage-screen .ld-lock-note[hidden]{display:none!important}
+
 </style>
 <style>
 .ci-load-status:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin:0 0 15px;border:1px solid #cbdde1;border-radius:12px;background:#f1f7f8;color:#254e60;font-size:14px;line-height:1.6}.ci-load-status[data-kind="error"]{background:#fff6e8;border-color:#ead1a9;color:#75501f}.ci-load-status[hidden],#ci-retry[hidden]{display:none!important}#ci-retry{border:1px solid #b1c9ce;background:#fff;color:#204c5d;border-radius:9px;padding:7px 12px;font-weight:600;cursor:pointer;white-space:nowrap}.ci-select select:disabled{opacity:.65;cursor:wait}
@@ -433,10 +450,15 @@ button,input,select,textarea{font-family:inherit}
               <option value="ม.6/1">ม.6/1</option>
               <option value="ม.6/2">ม.6/2</option>
             </select></span></label></div></div>
+              <div class="ld-verify" id="ld-verify-panel" data-state="idle">
+                <div class="ld-panel-head"><span class="ld-step">03</span><div><h4>Passenger Verification</h4><p>ตรวจสอบข้อมูลผู้โดยสารก่อนส่งงาน</p></div></div>
+                <button id="ld-verify-btn" type="button" onclick="verifyLuggagePassenger()">Verify Passenger · ตรวจสอบข้อมูล</button>
+                <div id="ld-verify-status" class="ld-verify-status" role="status" aria-live="polite">กรอกข้อมูลทั้ง 4 ช่อง แล้วกดตรวจสอบเพื่อปลดล็อกการแนบไฟล์</div>
+              </div>
             </div>
-            <div class="ld-tag"><div class="ld-tag-top"><div class="ld-eyebrow">PLAB-PORT · BAGGAGE TAG</div><span>02</span></div><div class="ld-tag-art"><svg viewBox="0 0 180 98" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(26 8) rotate(-7 38 42)" fill="none" stroke="#31596b" stroke-width="2.4" stroke-linejoin="round"><path d="M22 24V8h30v16" stroke-width="4"/><rect x="7" y="22" width="61" height="65" rx="9" fill="#a5c3ba"/><path d="M18 37v36m13-36v36m13-36v36m13-36v36" stroke="#7a9f9a"/><circle cx="19" cy="87" r="4" fill="#31596b"/><circle cx="56" cy="87" r="4" fill="#31596b"/></g><g transform="translate(79 19) rotate(11 42 30)"><path d="M0 8 15 0h66v59H15L0 49Z" fill="#f8e7c5" stroke="#9b8055" stroke-width="1.8"/><circle cx="12" cy="29" r="4" fill="#fff" stroke="#9b8055"/><path d="M18 29 1 20Q-11 15-15 8" fill="none" stroke="#31596b" stroke-width="2"/><path d="M27 13h43M27 20h30" stroke="#a59170" stroke-width="2"/><path d="M26 30v18m4-18v18m5-18v18m3-18v18m6-18v18m3-18v18m5-18v18m6-18v18m3-18v18m6-18v18" stroke="#31596b" stroke-width="2"/></g></svg></div><div class="ld-panel-head"><span class="ld-step">03</span><div><h4>Attach your luggage</h4><p>แนบไฟล์งานของคุณ</p></div></div><div class="ld-upload"><label for="file-input">Choose a file / เลือกไฟล์งาน</label><input type="file" id="file-input" class="w-full text-sm text-sky-600"><p>ตรวจสอบไฟล์ให้ถูกต้องก่อนส่งงาน</p></div><div class="ld-tag-foot"><div class="ld-barcode" aria-hidden="true"></div><span>READY TO LOAD</span></div></div>
+            <div class="ld-tag" id="ld-baggage-tag" data-locked="true"><div class="ld-tag-top"><div class="ld-eyebrow">PLAB-PORT · BAGGAGE TAG</div><span>02</span></div><div class="ld-tag-art"><svg viewBox="0 0 180 98" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(26 8) rotate(-7 38 42)" fill="none" stroke="#31596b" stroke-width="2.4" stroke-linejoin="round"><path d="M22 24V8h30v16" stroke-width="4"/><rect x="7" y="22" width="61" height="65" rx="9" fill="#a5c3ba"/><path d="M18 37v36m13-36v36m13-36v36m13-36v36" stroke="#7a9f9a"/><circle cx="19" cy="87" r="4" fill="#31596b"/><circle cx="56" cy="87" r="4" fill="#31596b"/></g><g transform="translate(79 19) rotate(11 42 30)"><path d="M0 8 15 0h66v59H15L0 49Z" fill="#f8e7c5" stroke="#9b8055" stroke-width="1.8"/><circle cx="12" cy="29" r="4" fill="#fff" stroke="#9b8055"/><path d="M18 29 1 20Q-11 15-15 8" fill="none" stroke="#31596b" stroke-width="2"/><path d="M27 13h43M27 20h30" stroke="#a59170" stroke-width="2"/><path d="M26 30v18m4-18v18m5-18v18m3-18v18m6-18v18m3-18v18m5-18v18m6-18v18m3-18v18m6-18v18" stroke="#31596b" stroke-width="2"/></g></svg></div><div class="ld-panel-head"><span class="ld-step">04</span><div><h4>Attach your luggage</h4><p>แนบไฟล์งานของคุณ</p></div></div><div class="ld-upload"><label for="file-input">Choose a file / เลือกไฟล์งาน</label><div id="ld-lock-note" class="ld-lock-note">🔒 ตรวจสอบข้อมูลผู้โดยสารก่อนแนบไฟล์</div><input type="file" id="file-input" disabled class="w-full text-sm text-sky-600"><p>ตรวจสอบไฟล์ให้ถูกต้องก่อนส่งงาน</p></div><div class="ld-tag-foot"><div class="ld-barcode" aria-hidden="true"></div><span id="ld-tag-state">VERIFICATION REQUIRED</span></div></div>
           </div>
-          <div class="ld-action"><div><strong>Ready to load?</strong><p>ตรวจสอบข้อมูลและไฟล์ก่อนกดยืนยันส่งงาน</p></div><button id="uploadBtn" onclick="submitFile()" type="button" class="w-full bg-sky-600 text-white font-bold">Load Luggage</button></div>
+          <div class="ld-action"><div><strong>Ready to load?</strong><p>ตรวจสอบข้อมูลและไฟล์ก่อนกดยืนยันส่งงาน</p></div><button id="uploadBtn" disabled onclick="submitFile()" type="button" class="w-full bg-sky-600 text-white font-bold">Load Luggage</button></div>
           <div class="ld-footer"><span>PLAB-PORT · BAGGAGE SERVICES</span><span>Pack your effort. Enjoy your flight.</span></div>
         </div>
       </section>
@@ -1047,37 +1069,98 @@ button,input,select,textarea{font-family:inherit}
       }
     }
 
+    // Verification state is bound to the exact four input values.
+    const luggageFields = ['stu-id','stu-name','work-name','stu-class'];
+    let luggageVerifiedKey = null;
+    let luggageVerifyGeneration = 0;
+    let luggageChecking = false;
+    let luggageUploading = false;
+    function luggageValues() { return luggageFields.map(id => document.getElementById(id).value.trim()); }
+    function luggageKey() { return JSON.stringify(luggageValues()); }
+    function luggageIsVerified() { return luggageVerifiedKey !== null && luggageVerifiedKey === luggageKey(); }
+    function luggageStatus(state, message) {
+      document.getElementById('ld-verify-panel').dataset.state = state;
+      document.getElementById('ld-verify-status').textContent = message;
+    }
+    function syncLuggageVerification() {
+      const valid = luggageIsVerified();
+      const file = document.getElementById('file-input');
+      file.disabled = !valid || luggageUploading;
+      document.getElementById('uploadBtn').disabled = !valid || luggageUploading || !file.files.length;
+      document.getElementById('ld-baggage-tag').dataset.locked = String(!valid);
+      document.getElementById('ld-lock-note').hidden = valid;
+      document.getElementById('ld-tag-state').textContent = valid ? 'PASSENGER VERIFIED' : 'VERIFICATION REQUIRED';
+      const verify = document.getElementById('ld-verify-btn');
+      verify.disabled = luggageChecking || luggageUploading || valid;
+      verify.textContent = luggageChecking ? 'Checking passenger… / กำลังตรวจสอบ' : valid ? '✓ Passenger Verified' : 'Verify Passenger · ตรวจสอบข้อมูล';
+      luggageFields.forEach(id => document.getElementById(id).disabled = luggageUploading);
+    }
+    function invalidateLuggageVerification() {
+      luggageVerifyGeneration++;
+      luggageVerifiedKey = null;
+      luggageChecking = false;
+      document.getElementById('file-input').value = '';
+      luggageStatus('idle', 'กรอกข้อมูลทั้ง 4 ช่อง แล้วกดตรวจสอบเพื่อปลดล็อกการแนบไฟล์');
+      syncLuggageVerification();
+    }
+    async function verifyLuggagePassenger() {
+      if (luggageChecking || luggageUploading || luggageIsVerified()) return;
+      const values = luggageValues();
+      if (values.some(v => !v)) { luggageStatus('error','กรุณากรอกรหัสนักเรียน ชื่อ-นามสกุล รายวิชา และห้องเรียนให้ครบ'); return; }
+      const key = JSON.stringify(values), request = ++luggageVerifyGeneration;
+      luggageChecking = true;
+      luggageStatus('idle','กำลังตรวจสอบข้อมูลกับทะเบียนนักเรียน…');
+      syncLuggageVerification();
+      try {
+        const result = await callGas('verifyPassenger', values);
+        if (request !== luggageVerifyGeneration || key !== luggageKey()) return;
+        if (!result || result.verified !== true) throw new Error('ไม่สามารถยืนยันข้อมูลได้');
+        luggageVerifiedKey = key;
+        luggageStatus('verified','✓ Passenger Verified — ข้อมูลถูกต้อง สามารถเลือกไฟล์งานได้แล้ว');
+      } catch (err) {
+        if (request !== luggageVerifyGeneration) return;
+        luggageVerifiedKey = null;
+        luggageStatus('error', 'ตรวจสอบไม่สำเร็จ: ' + err.message + ' กรุณาตรวจสอบข้อมูลแล้วลองใหม่');
+      } finally {
+        if (request === luggageVerifyGeneration) { luggageChecking = false; syncLuggageVerification(); }
+      }
+    }
     function submitFile() {
+      if (luggageUploading) return;
+      if (!luggageIsVerified()) { invalidateLuggageVerification(); luggageStatus('error','กรุณาตรวจสอบข้อมูลผู้โดยสารก่อนส่งงาน'); return; }
       const fileInput = document.getElementById('file-input');
-      const subjectSelect = document.getElementById('work-name').value;
-      const classSelect = document.getElementById('stu-class').value;
-      const stuId = document.getElementById('stu-id').value.trim();
-      const stuName = document.getElementById('stu-name').value.trim();
-
-      if (!stuId || !stuName || !subjectSelect || !classSelect) return alert('Please fill in all fields! ⚠️');
-      if (fileInput.files.length === 0) return alert('No file attached! 📦');
-
+      if (!fileInput.files.length) { luggageStatus('verified','กรุณาเลือกไฟล์งานก่อนส่ง'); return; }
+      const [stuId, stuName, subjectSelect, classSelect] = luggageValues();
       const btn = document.getElementById('uploadBtn');
-      btn.disabled = true; btn.innerHTML = 'Loading...';
       const file = fileInput.files[0];
       const reader = new FileReader();
-
+      luggageUploading = true; btn.textContent = 'Loading…'; syncLuggageVerification();
+      function fail(err) {
+        luggageUploading = false; btn.textContent = 'Load Luggage';
+        invalidateLuggageVerification();
+        luggageStatus('error','ส่งงานไม่สำเร็จ: ' + err.message);
+      }
+      reader.onerror = () => fail(new Error('อ่านไฟล์ไม่สำเร็จ กรุณาเลือกไฟล์ใหม่'));
+      reader.onabort = () => fail(new Error('ยกเลิกการอ่านไฟล์'));
       reader.onload = async e => {
         try {
+          // The server independently validates the identity and route again.
           const msg = await callGas('uploadFile', [e.target.result, file.name, stuId, stuName, subjectSelect, classSelect]);
+          luggageUploading = false; btn.textContent = 'Load Luggage';
+          luggageFields.forEach(id => document.getElementById(id).value = '');
+          invalidateLuggageVerification();
           showSuccess('Luggage Loaded!', msg);
-          document.getElementById('file-input').value = '';
-          document.getElementById('stu-id').value = '';
-          document.getElementById('stu-name').value = '';
-          document.getElementById('work-name').value = '';
-          document.getElementById('stu-class').value = '';
-        } catch (err) {
-          alert('Upload failed: ' + err.message);
-          btn.disabled = false; btn.innerHTML = 'Load Luggage';
-        }
+        } catch (err) { fail(err); }
       };
-      reader.readAsDataURL(file);
+      try { reader.readAsDataURL(file); } catch (err) { fail(err); }
     }
+    luggageFields.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', invalidateLuggageVerification);
+      el.addEventListener('change', invalidateLuggageVerification);
+    });
+    document.getElementById('file-input').addEventListener('change', syncLuggageVerification);
+    syncLuggageVerification();
 
     function showSuccess(title, msg) {
       document.getElementById('app').classList.add('hidden');
@@ -1091,7 +1174,7 @@ button,input,select,textarea{font-family:inherit}
       document.getElementById('app').classList.remove('hidden');
       switchTab('terminal');
       document.getElementById('saveBtn').disabled = false; document.getElementById('saveBtn').innerHTML = 'Confirm Boarding';
-      document.getElementById('uploadBtn').disabled = false; document.getElementById('uploadBtn').innerHTML = 'Load Luggage';
+      document.getElementById('uploadBtn').textContent = 'Load Luggage'; syncLuggageVerification();
     }
 
     function setLibraryTerm(term) {

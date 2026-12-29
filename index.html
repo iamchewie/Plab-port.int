@@ -313,6 +313,39 @@ button,input,select,textarea{font-family:inherit}
 #airport-alert::backdrop{background:#16374c99;backdrop-filter:blur(6px)}
 #airport-alert[open]{animation:ad-in .22s ease-out}#airport-alert .aa-art{height:138px;background:linear-gradient(110deg,#193f53,#36677a);position:relative;overflow:hidden;display:flex;align-items:center;padding:20px 23px;color:#f5dca9}#airport-alert .aa-art svg{position:absolute;right:0;top:0;width:62%;height:100%}#airport-alert .aa-art strong{display:block;font-size:12px;letter-spacing:.09em;line-height:1.7;max-width:none;white-space:nowrap}#airport-alert .aa-art small{display:block;font-size:11px;color:#d9e8ec;letter-spacing:.08em;margin-top:5px}#airport-alert .aa-body{padding:24px 25px 20px}#airport-alert .aa-label{display:inline-flex;align-items:center;gap:7px;background:#fbefd9;border:1px solid #ead6ad;color:#815b25;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.08em}#airport-alert .aa-label:before{content:'!';display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:15px;height:15px;font-size:11px}#airport-alert h2{font-size:clamp(23px,5vw,29px);line-height:1.2;letter-spacing:-.02em;margin:12px 0 6px;font-weight:800;color:#193f53}#airport-alert h3{font-family:'IBM Plex Sans Thai',sans-serif;font-size:18px;font-weight:600;line-height:1.5;margin:0 0 9px;color:#244f67}#airport-alert p{font-size:15px;line-height:1.65;color:#506b77;overflow-wrap:anywhere;margin:0 0 18px}#airport-alert .aa-button{display:block;width:100%;min-height:48px;border:0;border-radius:11px;background:#245b70;color:#fff;font:700 16px var(--air-font);cursor:pointer;padding:12px;box-sizing:border-box}#airport-alert .aa-button:hover{background:#193f53}#airport-alert .aa-button:focus-visible{outline:3px solid #d5b77a;outline-offset:3px}#airport-alert .ad-foot{padding:12px 25px} @media(max-width:480px){#airport-alert .aa-body{padding:19px}#airport-alert .aa-art{height:115px;padding:16px}#airport-alert .ad-foot{padding:11px 19px}}@media(prefers-reduced-motion:reduce){#airport-alert[open]{animation:none}}
 </style>
+<style>
+#passenger-login-screen .bp-hero{position:relative;isolation:isolate;overflow:hidden;background:#174154;min-height:218px;border-radius:18px;display:flex;align-items:center;padding:27px 29px;color:white}
+#passenger-login-screen .bp-hero-art{position:absolute;right:0;top:0;height:100%;width:60%;object-fit:cover;z-index:-2}
+#passenger-login-screen .bp-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#173e51 0%,#173e51 36%,#173e51dd 47%,transparent 80%);z-index:-1}
+#passenger-login-screen .bp-hero-copy{max-width:65%;position:relative}
+#passenger-login-screen .bp-hero-copy p{font-size:12px;font-weight:800;letter-spacing:.13em;color:#f0d19c;margin-bottom:7px}
+#app main #passenger-login-screen .bp-hero h2{font-size:clamp(30px,4vw,43px)!important;color:white!important;line-height:1.15;margin:0 0 12px;font-weight:900}
+#passenger-login-screen .bp-hero-copy div,#passenger-login-screen .bp-hero-copy span{font-size:15px;line-height:1.65;display:block}
+#passenger-login-screen .bp-form-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 16px}
+#passenger-login-screen .bp-eyebrow{font-size:11px;font-weight:800;letter-spacing:.11em;color:#63818a}
+#passenger-login-screen h3{font-size:22px;font-weight:800;color:#173e51;line-height:1.35;margin:3px 0}
+#passenger-login-screen .bp-form-head p,#passenger-login-screen .bp-attendance p{color:#637c85;font-size:14px;line-height:1.6}
+#passenger-login-screen .bp-counter{background:#f8ecd6;border:1px solid #ead8b6;padding:10px 12px;border-radius:9px;font-size:11px;letter-spacing:.08em;font-weight:800;color:#856a3c;white-space:nowrap}
+#passenger-login-screen .bp-form{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px}
+#passenger-login-screen .bp-field{padding:14px;background:#f3f8f9;border:1px solid #dce7e8;border-radius:15px;min-width:0}
+#passenger-login-screen .bp-field label{display:flex;gap:9px;align-items:center;margin-bottom:10px;font-weight:800;font-size:16px;color:#173e51}
+#passenger-login-screen .bp-field label>span{width:35px;height:35px;background:#e3eef0;border-radius:9px;display:grid;place-items:center;color:#376677;font-size:13px;flex:none}
+#passenger-login-screen small{display:block;font-size:12px;font-weight:500;line-height:1.5;color:#617a86}
+#passenger-login-screen .bp-field select,#passenger-login-screen .bp-field input{width:100%;min-width:0;background:white!important;border:1px solid #d3e0e3!important;border-radius:10px!important;padding:12px 10px!important;font-size:15px!important;font-weight:600!important;min-height:48px;color:#173e51!important;text-align:left;box-shadow:none!important}
+#passenger-login-screen .bp-form-action{grid-column:1/-1;background:#eaf3f2;border:1px solid #dce8e6;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#passenger-login-screen .bp-form-action strong{font-size:17px;color:#153e52}#passenger-login-screen .bp-form-action button{background:#22586d;color:white;border-radius:11px;padding:13px 24px;font-weight:800;font-size:16px;min-width:220px;transition:.2s}#passenger-login-screen .bp-form-action button:hover{background:#173e51}#passenger-login-screen .bp-form-action button:disabled{opacity:.6;cursor:wait}
+#passenger-login-screen #bp-card-area{margin-top:24px}#passenger-login-screen .bp-ticket{border:1px solid #d9e4e3;border-radius:18px;overflow:hidden;background:#fffdf7;box-shadow:0 7px 22px #153b5312}
+#passenger-login-screen .bp-ticket-head{background:#163e52;color:#f4d9a4;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.1em;font-weight:800}#passenger-login-screen .bp-ticket-head strong{display:block;color:white;font-size:18px;letter-spacing:.04em}#passenger-login-screen .bp-ticket-head>span{font-size:30px}
+#passenger-login-screen .bp-ticket-body{display:grid;grid-template-columns:1fr 230px}#passenger-login-screen .bp-ticket-main{padding:20px;min-width:0}#passenger-login-screen #bp-name{font-size:24px;overflow-wrap:anywhere;margin:5px 0 14px}
+#passenger-login-screen .bp-ticket-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#passenger-login-screen .bp-ticket-meta strong,#passenger-login-screen .bp-course strong{display:block;color:#173e51;font-size:17px;overflow-wrap:anywhere}
+#passenger-login-screen .bp-course{padding:12px 0;border-top:1px solid #e7e8dd;margin-top:14px}#passenger-login-screen .bp-score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#passenger-login-screen .bp-score-grid>div{background:#e9f2f2;border-radius:10px;padding:11px;text-align:center}#passenger-login-screen .bp-score-grid>div:last-child{background:#f5e8ca}#passenger-login-screen .bp-score-grid strong{display:block;color:#173e51;font-size:26px;font-weight:900}
+#passenger-login-screen .bp-ticket-stub{position:relative;padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-left:2px dashed #c4d4d5;background:#f6f0e3;gap:13px;min-width:0}#passenger-login-screen .bp-ticket-stub:before,#passenger-login-screen .bp-ticket-stub:after{content:"";position:absolute;left:-10px;width:18px;height:18px;border-radius:50%;background:white;border:1px solid #dce7e8}#passenger-login-screen .bp-ticket-stub:before{top:-9px}#passenger-login-screen .bp-ticket-stub:after{bottom:-9px}
+#passenger-login-screen .bp-grade{background:#245b6c;color:white;border-radius:13px;padding:15px 12px;width:100%;margin:0;box-shadow:none}#passenger-login-screen .bp-grade small{color:#e6f1f2;letter-spacing:.09em;font-weight:700}#passenger-login-screen #bp-grade{font-size:60px;font-weight:900;line-height:1.15}#passenger-login-screen #bp-grade-remark{font-size:13px;line-height:1.5;margin:4px 0}#passenger-login-screen .bp-barcode{height:31px;width:90%;background:repeating-linear-gradient(90deg,#315465 0 2px,transparent 2px 4px,#315465 4px 5px,transparent 5px 8px,#315465 8px 12px,transparent 12px 15px);opacity:.85}
+#passenger-login-screen .bp-attendance{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:16px;margin-top:14px;border:1px solid #dbe6e6;border-radius:14px;background:#f5f9f8;padding:16px}#passenger-login-screen .bp-attendance h3{font-size:19px}#passenger-login-screen .bp-attendance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:13px;color:#607d85}#passenger-login-screen .bp-attendance-grid>div{background:white;border-radius:8px;padding:8px 3px}#passenger-login-screen .bp-attendance-grid strong{display:block;color:#28576a;font-size:21px}
+#passenger-login-screen .bp-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px dashed #dce7e9;margin-top:22px;padding-top:13px;color:#67848c;font-size:11px;letter-spacing:.04em}
+@media(max-width:800px){#passenger-login-screen .bp-form{grid-template-columns:1fr 1fr}#passenger-login-screen .bp-field:nth-child(2){grid-column:1/-1;grid-row:2}#passenger-login-screen .bp-form-action{grid-row:3}#passenger-login-screen .bp-ticket-body{grid-template-columns:1fr 190px}}
+@media(max-width:520px){#passenger-login-screen .bp-hero{min-height:220px;padding:20px 16px}#passenger-login-screen .bp-hero-art{width:100%;height:100%;opacity:.6}#passenger-login-screen .bp-hero:after{background:linear-gradient(90deg,#173e51 0%,#173e51eb 36%,#173e5180 100%)}#passenger-login-screen .bp-hero-copy{max-width:100%}#passenger-login-screen .bp-hero-copy div,#passenger-login-screen .bp-hero-copy span{font-size:14px}#passenger-login-screen .bp-form{grid-template-columns:1fr}#passenger-login-screen .bp-field:nth-child(2),#passenger-login-screen .bp-form-action{grid-row:auto}#passenger-login-screen .bp-form-action{align-items:stretch;flex-direction:column}#passenger-login-screen .bp-form-action button{min-width:0;width:100%}#passenger-login-screen .bp-ticket-body{grid-template-columns:1fr}#passenger-login-screen .bp-ticket-stub{border-left:0;border-top:2px dashed #c4d4d5;padding:14px}#passenger-login-screen .bp-ticket-stub:before,#passenger-login-screen .bp-ticket-stub:after{display:none}#passenger-login-screen .bp-ticket-main{padding:15px}#passenger-login-screen .bp-ticket-head strong{font-size:15px}#passenger-login-screen .bp-ticket-meta strong{font-size:14px}#passenger-login-screen .bp-score-grid>div{padding:8px 3px}#passenger-login-screen .bp-score-grid strong{font-size:23px}#passenger-login-screen .bp-attendance{grid-template-columns:1fr}#passenger-login-screen .bp-counter{font-size:10px;padding:8px}#passenger-login-screen .bp-form-head h3{font-size:20px}}
+</style>
 </head>
 <body class="min-h-screen flex bg-[#f0f9ff]">
 
@@ -471,19 +504,16 @@ button,input,select,textarea{font-family:inherit}
 
       <!-- SCREEN 4: MY BOARDING PASS (ACADEMIC REPORT) -->
       <section id="passenger-login-screen" class="hidden fade-in space-y-4">
-        <div class="bg-white p-6 rounded-[2.5rem] shadow-lg border border-sky-100">
-          <button onclick="switchTab('terminal')" class="mb-4 text-sky-600 font-bold text-xs flex items-center">← Back to Terminal</button>
-          <div class="screen-emblem"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v2m0 3v1m0 3v1M6 12h5"/></svg></div>
-          <h2 class="text-xl font-bold text-sky-900 mb-1 text-center">My Boarding Pass & Academic Report</h2>
-          <p class="text-sky-400 text-[10px] text-center uppercase tracking-widest mb-6">Select term, flight & enter ID to check final grade</p>
-
-          <div class="p-4 bg-sky-50 rounded-2xl mb-6 space-y-3 border border-sky-100">
-            <select id="bp-term" class="w-full p-3 bg-white rounded-xl border-0 text-sky-900 font-bold text-sm shadow-sm">
+<div class="bg-white bp-shell">
+<button onclick="switchTab('terminal')" class="mb-4 text-sky-600 font-bold text-xs flex items-center">← Back to Terminal</button>
+<div class="bp-hero"><svg viewBox="0 0 540 240" aria-hidden="true" class="bp-hero-art" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bpSky" x2="0" y2="1"><stop stop-color="#b7d4db"/><stop offset="1" stop-color="#e9e3c8"/></linearGradient></defs><rect width="540" height="240" fill="url(#bpSky)"/><circle cx="430" cy="55" r="39" fill="#f5dba4"/><path d="M0 131L100 71 190 130 275 82 370 133 460 95 540 128V240H0Z" fill="#8faeae"/><path d="M0 153H540V189H0Z" fill="#78969c"/><path d="M15 172H540" stroke="#dfe9e6" stroke-width="3" stroke-dasharray="29 18"/><g stroke="#587f8c" stroke-width="6" opacity=".7"><path d="M0 0H540V154H0ZM170 0V154M340 0V154M0 85H540"/></g><path d="M0 196H540V240H0" fill="#c6d3d0"/><path d="M0 240L140 196M260 240L300 196M480 240L460 196" stroke="#9fb4b7" stroke-width="2"/><g transform="translate(208 56) rotate(-12 77 80)" stroke="#28566a" stroke-width="3"><rect x="0" y="0" width="133" height="169" rx="12" fill="#17455b"/><rect x="8" y="8" width="117" height="153" rx="8" fill="none" stroke="#c4a46e" stroke-width="1.4"/><circle cx="66" cy="68" r="32" fill="none" stroke="#e7c998" stroke-width="2"/><ellipse cx="66" cy="68" rx="15" ry="32" fill="none" stroke="#e7c998" stroke-width="2"/><path d="M34 68H98M40 53H92M40 83H92" fill="none" stroke="#e7c998" stroke-width="2"/><path d="M38 119H94M49 128H83" stroke="#e7c998" stroke-width="3"/></g><g transform="translate(287 91) rotate(11 104 55)" stroke="#416878" stroke-width="2.5"><path d="M0 0H207V29Q193 34 207 43V87H0V43Q13 34 0 29Z" fill="#fff5df"/><path d="M144 3V84" stroke-dasharray="5 5"/><path d="M16 17H128M16 69H110" stroke="#b4c4c0"/><path d="M65 49l15-2 10-19 7-1-3 19 22 5-2 4-21 0-9 11-4-1 3-12-17 0z" fill="#3c7181" stroke="none"/><path d="M156 18V68M162 18V68M169 18V68M180 18V68M187 18V68M196 18V68" stroke="#31556a" stroke-width="3"/></g><g transform="translate(452 13)"><rect width="66" height="27" rx="5" fill="#163d50"/><text x="33" y="18" font-family="sans-serif" font-size="11" fill="#efce92" text-anchor="middle" letter-spacing="1">GATE 03</text></g></svg><div class="bp-hero-copy"><p>PASSENGER SERVICE · 03</p><h2>My Boarding Pass</h2><div>Your learning journey, one flight at a time.</div><span>ตรวจสอบคะแนนและผลการเรียนของคุณ</span></div></div>
+<div class="bp-form-head"><div><div class="bp-eyebrow">BOARDING PASS SERVICE</div><h3>Find your flight</h3><p>เลือกภาคเรียน รายวิชา และกรอกรหัสนักเรียน</p></div><span class="bp-counter">COUNTER 03</span></div>
+<form id="bp-form" class="bp-form" onsubmit="event.preventDefault();loadBoardingPass()">
+<div class="bp-field"><label for="bp-term"><span>01</span><div>Terminal<small>ภาคเรียน</small></div></label><select id="bp-term" class="w-full p-3 bg-white rounded-xl border-0 text-sky-900 font-bold text-sm shadow-sm">
               <option value="2">✈️ ภาคเรียนที่ 2/2569 (Term 2)</option>
               <option value="1">🗂️ ภาคเรียนที่ 1/2569 (Term 1)</option>
-            </select>
-
-            <select id="bp-subject-tab" class="w-full p-3 bg-white rounded-xl border-0 text-sky-900 font-semibold text-sm shadow-sm">
+            </select></div>
+<div class="bp-field"><label for="bp-subject-tab"><span>02</span><div>Destination<small>รายวิชาและห้องเรียน</small></div></label><select id="bp-subject-tab" class="w-full p-3 bg-white rounded-xl border-0 text-sky-900 font-semibold text-sm shadow-sm">
               <option value="">-- Select Subject / เลือกรายวิชา --</option>
               <option value="401 eng">ภาษาอังกฤษพื้นฐาน ม.4/1 (401 eng)</option>
               <option value="402 eng">ภาษาอังกฤษพื้นฐาน ม.4/2 (402 eng)</option>
@@ -495,61 +525,19 @@ button,input,select,textarea{font-family:inherit}
               <option value="502 โครงงาน">โครงงานภาษาอังกฤษ ม.5/2 (502 โครงงาน)</option>
               <option value="602 สื่อสาร">ภาษาอังกฤษเพื่อการสื่อสาร ม.6/2 (602 สื่อสาร)</option>
               <option value="601 มนุษยสัมพันธ์">มนุษยสัมพันธ์ในการทำงาน ม.6/1 (601 มนุษยสัมพันธ์)</option>
-            </select>
-            <input type="text" id="bp-stu-id" placeholder="Enter Student ID / รหัสนักเรียน" class="w-full p-3 bg-white rounded-xl border-0 text-sky-900 font-semibold text-sm shadow-sm text-center">
-            <button onclick="loadBoardingPass()" class="w-full bg-sky-600 text-white py-3 rounded-xl font-bold text-sm shadow-md hover:bg-sky-700 transition-all">Get Boarding Pass / ตรวจสอบผลการเรียน ✈️</button>
-          </div>
-
-          <div id="bp-card-area" class="hidden space-y-4">
-            <div class="bg-gradient-to-br from-sky-900 via-sky-800 to-indigo-950 text-white p-6 rounded-[2.5rem] shadow-2xl relative overflow-hidden border-2 border-sky-300">
-              
-              <div class="flex justify-between items-start border-b border-sky-400/40 pb-4 mb-4">
-                <div>
-                  <span class="bg-amber-400/20 text-amber-300 border border-amber-300/40 px-2.5 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider">Flight Passport</span>
-                  <h3 class="font-bold text-lg mt-1" id="bp-name">Passenger Name</h3>
-                  <p class="text-xs text-sky-200 mt-0.5">รหัสประจำตัว: <span id="bp-id-code" class="text-amber-300 font-bold">-</span></p>
-                </div>
-                <div class="text-right">
-                  <p class="text-[9px] uppercase tracking-widest text-sky-200">Destination Class</p>
-                  <p class="font-bold text-base text-amber-300" id="bp-class">-</p>
-                </div>
-              </div>
-
-              <div id="bp-grade-banner" class="bg-gradient-to-r p-5 rounded-2xl shadow-lg mb-4 text-center border border-white/20">
-                <p class="text-xs uppercase tracking-widest text-white/80 font-semibold">Grade Result / ระดับผลการเรียน</p>
-                <div class="text-5xl font-black text-white my-1 tracking-tight" id="bp-grade">4</div>
-                <p class="text-xs font-bold text-white/90" id="bp-grade-remark">ผลการเรียนดีเยี่ยม 🌟</p>
-              </div>
-
-              <div class="grid grid-cols-3 gap-2 text-center mb-4">
-                <div class="bg-white/10 p-3 rounded-2xl backdrop-blur-sm border border-white/10">
-                  <p class="text-[10px] text-sky-200">คะแนนเก็บ (70)</p>
-                  <p class="font-black text-base text-emerald-300 mt-0.5" id="bp-score-keep">0</p>
-                </div>
-                <div class="bg-white/10 p-3 rounded-2xl backdrop-blur-sm border border-white/10">
-                  <p class="text-[10px] text-sky-200">สอบปลายภาค (30)</p>
-                  <p class="font-black text-base text-purple-300 mt-0.5" id="bp-score-exam">0</p>
-                </div>
-                <div class="bg-white/15 p-3 rounded-2xl backdrop-blur-sm border border-amber-300/40 shadow-inner">
-                  <p class="text-[10px] text-amber-200 font-bold">รวมทั้งสิ้น (100)</p>
-                  <p class="font-black text-lg text-amber-300 mt-0.5" id="bp-score-total">0</p>
-                </div>
-              </div>
-
-              <div class="bg-black/20 p-3 rounded-xl border border-white/10">
-                <p class="text-[9px] font-bold text-sky-300 uppercase tracking-widest text-center mb-2">Flight Attendance / เวลาเรียน</p>
-                <div class="grid grid-cols-4 gap-2 text-center text-xs">
-                  <div><span class="text-sky-300 block text-[9px]">มา</span><b class="text-emerald-300" id="bp-ma">0</b></div>
-                  <div><span class="text-sky-300 block text-[9px]">สาย</span><b class="text-amber-300" id="bp-sai">0</b></div>
-                  <div><span class="text-sky-300 block text-[9px]">ขาด</span><b class="text-rose-300" id="bp-khad">0</b></div>
-                  <div><span class="text-sky-300 block text-[9px]">ลา</span><b class="text-slate-300" id="bp-la">0</b></div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
+            </select></div>
+<div class="bp-field"><label for="bp-stu-id"><span>03</span><div>Passenger ID<small>รหัสนักเรียน</small></div></label><input type="text" id="bp-stu-id" autocomplete="off" inputmode="numeric" placeholder="Enter Student ID"></div>
+<div class="bp-form-action"><div><strong>Ready to view your journey?</strong><small>ตรวจสอบข้อมูลก่อนเปิดบัตรผลการเรียน</small></div><button id="bp-load-btn" type="submit">Get Boarding Pass <span aria-hidden="true">→</span></button></div>
+</form>
+<div id="bp-card-area" class="hidden" aria-live="polite">
+<article class="bp-ticket"><div class="bp-ticket-head"><div><div>PLAB-PORT TO ENGLISH</div><strong>ACADEMIC BOARDING PASS</strong></div><span>✈</span></div>
+<div class="bp-ticket-body"><div class="bp-ticket-main"><div class="bp-eyebrow">PASSENGER NAME</div><h3 id="bp-name">—</h3><div class="bp-ticket-meta"><div><small>PASSENGER ID</small><strong id="bp-id-code">—</strong></div><div><small>DESTINATION CLASS</small><strong id="bp-class">—</strong></div><div><small>TERMINAL / TERM</small><strong id="bp-result-term">—</strong></div></div><div class="bp-course"><small>DESTINATION / รายวิชา</small><strong id="bp-result-course">—</strong></div><div class="bp-score-grid"><div><small>คะแนนเก็บ / 70</small><strong id="bp-score-keep">—</strong></div><div><small>สอบปลายภาค / 30</small><strong id="bp-score-exam">—</strong></div><div><small>คะแนนรวม / 100</small><strong id="bp-score-total">—</strong></div></div></div>
+<div class="bp-ticket-stub"><div id="bp-grade-banner" class="bp-grade"><small>GRADE RESULT</small><div id="bp-grade">—</div><p id="bp-grade-remark">—</p></div><div class="bp-barcode" aria-hidden="true"></div><small>LEARN · EXPLORE · GROW</small></div></div>
+</article>
+<div class="bp-attendance"><div><div class="bp-eyebrow">FLIGHT ATTENDANCE</div><h3>เวลาเรียน</h3><p>ยังไม่ได้เชื่อมข้อมูลเวลาเรียนกับบัตรผลการเรียน</p></div><div class="bp-attendance-grid"><div>มา <strong id="bp-ma">—</strong></div><div>สาย <strong id="bp-sai">—</strong></div><div>ขาด <strong id="bp-khad">—</strong></div><div>ลา <strong id="bp-la">—</strong></div></div></div>
+</div>
+<div class="bp-footer"><span>PLAB-PORT · PASSENGER SERVICES</span><span>Every lesson is a new destination.</span></div>
+</div></section>
       <!-- SCREEN 5: DUTY FREE LIBRARY (แบบกล่องเล็กกะทัดรัด 1-2 แถว) -->
       <section id="library-screen" class="hidden fade-in space-y-4">
         <div class="bg-white p-6 rounded-[2.5rem] shadow-lg border border-sky-100">
@@ -1348,8 +1336,13 @@ button,input,select,textarea{font-family:inherit}
       const cardArea = document.getElementById('bp-card-area');
       cardArea.classList.add('hidden');
 
+      const btn = document.getElementById('bp-load-btn');
+      if (btn.disabled) return;
+      btn.disabled = true; btn.textContent = 'Checking flight... / กำลังตรวจสอบ';
+      const matches = () => term === document.getElementById('bp-term').value && subjectTab === document.getElementById('bp-subject-tab').value && stuId === document.getElementById('bp-stu-id').value.trim();
       try {
         const res = await callGas('getBoardingPassData', [term, subjectTab, stuId]);
+        if (!matches()) return;
         if (!res) return airportAlert('Service Unavailable', 'ไม่ได้รับข้อมูลตอบกลับ', 'กรุณาลองใหม่อีกครั้ง หากยังไม่ได้ โปรดแจ้งคุณครู', 'BOARDING PASS');
         if (res.error) return airportAlert('Boarding Pass Unavailable', 'ไม่สามารถแสดงผลการเรียนได้', 'กรุณาตรวจสอบข้อมูลที่กรอกหรือสอบถามคุณครู', 'BOARDING PASS');
 
@@ -1360,22 +1353,32 @@ button,input,select,textarea{font-family:inherit}
         document.getElementById('bp-grade').innerText = res.grade;
         document.getElementById('bp-grade-remark').innerText = res.gradeRemark;
         const banner = document.getElementById('bp-grade-banner');
-        banner.className = `bg-gradient-to-r ${res.gradeColor} p-5 rounded-2xl shadow-lg mb-4 text-center border border-white/20`;
+        banner.className = `bp-grade bg-gradient-to-r ${res.gradeColor || ''}`;
+        document.getElementById('bp-result-term').textContent = 'Terminal ' + term;
+        document.getElementById('bp-result-course').textContent = document.getElementById('bp-subject-tab').selectedOptions[0].textContent;
 
         document.getElementById('bp-score-keep').innerText = res.scoreKeep;
         document.getElementById('bp-score-exam').innerText = res.scoreExam;
         document.getElementById('bp-score-total').innerText = res.scoreTotal;
 
-        document.getElementById('bp-ma').innerText = res.attendance.ma;
-        document.getElementById('bp-sai').innerText = res.attendance.sai;
-        document.getElementById('bp-khad').innerText = res.attendance.khad;
-        document.getElementById('bp-la').innerText = res.attendance.la;
+        document.getElementById('bp-ma').innerText = '—';
+        document.getElementById('bp-sai').innerText = '—';
+        document.getElementById('bp-khad').innerText = '—';
+        document.getElementById('bp-la').innerText = '—';
 
         cardArea.classList.remove('hidden');
       } catch (err) {
+        if (!matches()) return;
         airportAlert('Service Unavailable', 'ยังไม่สามารถโหลดผลการเรียนได้', 'กรุณาลองใหม่อีกครั้ง หากยังไม่ได้ โปรดแจ้งคุณครู', 'BOARDING PASS');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Get Boarding Pass →';
       }
     }
+    ['bp-term','bp-subject-tab','bp-stu-id'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => document.getElementById('bp-card-area').classList.add('hidden'));
+      document.getElementById(id).addEventListener('change', () => document.getElementById('bp-card-area').classList.add('hidden'));
+    });
+
   </script>
 <script>
 (function(){

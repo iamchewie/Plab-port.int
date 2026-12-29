@@ -346,6 +346,30 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:800px){#passenger-login-screen .bp-form{grid-template-columns:1fr 1fr}#passenger-login-screen .bp-field:nth-child(2){grid-column:1/-1;grid-row:2}#passenger-login-screen .bp-form-action{grid-row:3}#passenger-login-screen .bp-ticket-body{grid-template-columns:1fr 190px}}
 @media(max-width:520px){#passenger-login-screen .bp-hero{min-height:220px;padding:20px 16px}#passenger-login-screen .bp-hero-art{width:100%;height:100%;opacity:.6}#passenger-login-screen .bp-hero:after{background:linear-gradient(90deg,#173e51 0%,#173e51eb 36%,#173e5180 100%)}#passenger-login-screen .bp-hero-copy{max-width:100%}#passenger-login-screen .bp-hero-copy div,#passenger-login-screen .bp-hero-copy span{font-size:14px}#passenger-login-screen .bp-form{grid-template-columns:1fr}#passenger-login-screen .bp-field:nth-child(2),#passenger-login-screen .bp-form-action{grid-row:auto}#passenger-login-screen .bp-form-action{align-items:stretch;flex-direction:column}#passenger-login-screen .bp-form-action button{min-width:0;width:100%}#passenger-login-screen .bp-ticket-body{grid-template-columns:1fr}#passenger-login-screen .bp-ticket-stub{border-left:0;border-top:2px dashed #c4d4d5;padding:14px}#passenger-login-screen .bp-ticket-stub:before,#passenger-login-screen .bp-ticket-stub:after{display:none}#passenger-login-screen .bp-ticket-main{padding:15px}#passenger-login-screen .bp-ticket-head strong{font-size:15px}#passenger-login-screen .bp-ticket-meta strong{font-size:14px}#passenger-login-screen .bp-score-grid>div{padding:8px 3px}#passenger-login-screen .bp-score-grid strong{font-size:23px}#passenger-login-screen .bp-attendance{grid-template-columns:1fr}#passenger-login-screen .bp-counter{font-size:10px;padding:8px}#passenger-login-screen .bp-form-head h3{font-size:20px}}
 </style>
+<style>
+#library-screen .df-shell{background:#fff;border:1px solid #dce7e8;border-radius:24px;padding:clamp(15px,2.5vw,30px);max-width:1140px;margin:auto;box-shadow:0 6px 22px #173e5109;color:#173e51}
+#library-screen .df-back{font-size:13px;font-weight:700;color:#567b88;margin-bottom:15px;text-align:left}
+#library-screen .df-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:17px;background:#173e51;min-height:198px;display:flex;align-items:center;padding:25px 30px;color:white}
+#library-screen .df-art{position:absolute;right:0;top:0;height:100%;width:68%;z-index:-2}
+#library-screen .df-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#173e51 0%,#173e51 29%,#173e51ef 39%,#173e5166 59%,transparent 83%)}
+#library-screen .df-copy{max-width:67%}#library-screen .df-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:#f4d9a4;margin-bottom:8px}
+#library-screen h2{font-size:clamp(30px,4vw,46px);font-weight:850;line-height:1.13;margin:0 0 8px;color:white}
+#library-screen .df-copy p{font-size:15px;line-height:1.55;color:#fff;margin:2px 0}
+#library-screen .df-term{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0 17px}
+#library-screen .df-eyebrow{font-size:11px;font-weight:800;letter-spacing:.1em;color:#6c858e}#library-screen h3{font-size:20px;font-weight:800;line-height:1.25;margin:0;color:#173e51}
+#library-screen .df-term h3{font-size:23px;margin:3px 0}#library-screen small{display:block;font-size:13px;font-weight:500;color:#617a86;line-height:1.4}
+#library-screen .df-tabs{display:flex;gap:4px;border:1px solid #dce7e6;border-radius:13px;background:#eaf2f2;padding:4px;flex-shrink:0}
+#library-screen .df-tabs button{padding:9px 17px;border-radius:10px;min-width:112px;font-size:14px;font-weight:800;color:#315b6b;line-height:1.2}#library-screen .df-tabs button[aria-pressed=true]{background:#24586b;color:#fff;box-shadow:0 2px 5px #173e5120}#library-screen .df-tabs button[aria-pressed=true] small{color:#e1eff0}#library-screen .df-tabs small{font-size:12px;margin-top:3px}
+#library-screen .df-zone,#library-screen .df-results{border:1px solid #dce7e8;border-radius:15px;padding:13px;background:#f9fbfb;margin-bottom:12px}#library-screen .df-zone.exam{background:#faf8f3;border-color:#ebe4d7}#library-screen .df-zone.play{background:#f2f8f5;border-color:#dce9e3}
+#library-screen .df-zone-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}#library-screen .df-num{display:grid;place-items:center;background:#e4eff1;color:#315b6b;border-radius:10px;width:38px;height:38px;font-size:14px;font-weight:900;flex:none}#library-screen .exam .df-num{background:#f0e5cc;color:#896a36}#library-screen .play .df-num{background:#dbece3;color:#416e60}#library-screen .df-zone-tag{margin-left:auto;font-size:11px;color:#66818b;letter-spacing:.08em;white-space:nowrap}
+#library-screen .df-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#library-screen .courses .df-item:last-child{grid-column:span 2}#library-screen .play .df-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#library-screen .df-item{display:flex;align-items:center;gap:8px;text-align:left;min-width:0;padding:10px 9px;border:1px solid #dce7e8;border-radius:11px;background:white;min-height:72px;transition:background .16s,border-color .16s,box-shadow .16s;color:#173e51}#library-screen .df-item:hover,#library-screen .df-item[aria-pressed=true]{background:#e8f1f2;border-color:#86aeb7;box-shadow:0 2px 5px #173e5110}#library-screen .exam .df-item[aria-pressed=true]{background:#f4ead6;border-color:#c9ae79}#library-screen .play .df-item[aria-pressed=true]{background:#e0efe6;border-color:#8fb5a4}#library-screen button:focus-visible,#library-screen a:focus-visible{outline:2px solid #527d8d;outline-offset:2px}
+#library-screen .df-icon{width:37px;height:37px;flex:none}#library-screen .df-item-copy{min-width:0;flex:1}#library-screen .df-item strong{display:block;font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}#library-screen .df-item small{font-size:12px;margin-top:3px}#library-screen .df-arrow{font-size:15px;color:#678995;flex:none}
+#library-screen .df-results{background:white;padding:14px}#library-screen #libraryList{display:grid;gap:8px}#library-screen .df-empty{display:grid;text-align:center;gap:4px;padding:21px 8px;background:#f3f7f7;border-radius:10px;color:#607a85;font-size:14px}#library-screen .df-empty strong{font-size:17px;color:#315b6b}#library-screen .df-empty button{justify-self:center;color:#24586b;border:1px solid #9ebac1;background:white;border-radius:8px;padding:6px 14px;font-weight:700;margin-top:5px}
+#library-screen .df-file{display:flex;gap:12px;align-items:center;background:#f6f9f8;border:1px solid #e0e9e8;border-radius:11px;padding:12px}#library-screen .df-file>div{flex:1;min-width:0}#library-screen .df-file strong{display:block;overflow-wrap:anywhere;font-size:15px}#library-screen .df-file a{flex:none;background:#24586b;color:white;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:800;text-decoration:none}#library-screen .df-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px dashed #dce7e9;padding-top:12px;color:#66818b;font-size:11px;letter-spacing:.04em}
+@media(max-width:1050px){#library-screen .df-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){#library-screen .df-shell{padding:12px}#library-screen .df-hero{min-height:190px;padding:18px 14px}#library-screen .df-art{width:100%;opacity:.8}#library-screen .df-copy{max-width:100%}#library-screen .df-hero:after{background:linear-gradient(90deg,#173e51 0%,#173e51ed 30%,#173e5188 100%)}#library-screen .df-term{align-items:stretch;flex-direction:column;gap:9px;padding:15px 0}#library-screen .df-tabs button{flex:1;min-width:0}#library-screen .df-zone,#library-screen .df-results{padding:10px}#library-screen .df-grid,#library-screen .play .df-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#library-screen .df-item{padding:9px 7px;gap:6px;min-height:76px}#library-screen .df-icon{width:28px;height:28px}#library-screen .df-item strong{font-size:13px}#library-screen .df-item small{font-size:11px}#library-screen .df-arrow{display:none}#library-screen .df-zone-tag{font-size:9px}#library-screen .df-file a{padding:8px;font-size:12px}}
+</style>
 </head>
 <body class="min-h-screen flex bg-[#f0f9ff]">
 
@@ -539,130 +563,7 @@ button,input,select,textarea{font-family:inherit}
 <div class="bp-footer"><span>PLAB-PORT · PASSENGER SERVICES</span><span>Every lesson is a new destination.</span></div>
 </div></section>
       <!-- SCREEN 5: DUTY FREE LIBRARY (แบบกล่องเล็กกะทัดรัด 1-2 แถว) -->
-      <section id="library-screen" class="hidden fade-in space-y-4">
-        <div class="bg-white p-6 rounded-[2.5rem] shadow-lg border border-sky-100">
-          <button onclick="switchTab('terminal')" class="mb-4 text-sky-600 font-bold text-xs flex items-center">← Back to Terminal</button>
-          <div class="screen-emblem"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14M6 9h3m6 0h3M6 13h3m6 0h3"/></svg></div>
-          <h2 class="text-xl font-bold text-sky-900 mb-1 text-center">Duty Free Library</h2>
-          <p class="text-sky-400 text-[10px] text-center uppercase tracking-widest mb-4">Select term & course category</p>
-
-          <!-- ปุ่มสลับแท็บ Terminal 1 / Terminal 2 -->
-          <div class="flex bg-sky-100 p-1 rounded-2xl mb-5 max-w-xs mx-auto">
-            <button id="tab-lib-t1" onclick="setLibraryTerm('1')" class="flex-1 py-2 rounded-xl text-xs font-bold text-sky-600 transition-all">🗂️ Terminal 1 (เทอม 1)</button>
-            <button id="tab-lib-t2" onclick="setLibraryTerm('2')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition-all">✈️ Terminal 2 (เทอม 2)</button>
-          </div>
-      
-          <!-- หมวด 1: รายวิชาทั้งหมด (7 วิชา -> 2 แถวบนคอม) -->
-          <div class="mb-5">
-            <h3 class="text-sky-900 font-bold text-xs mb-2.5 px-1 flex items-center gap-1.5">📚 รายวิชาทั้งหมด (Courses)</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <button onclick="loadLibrary('ภาษาอังกฤษ ม.4')" class="p-3 bg-sky-50 hover:bg-sky-100 border border-sky-100 rounded-2xl text-sky-900 transition-all flex items-center gap-2.5 text-left shadow-sm active:scale-95">
-                <span class="text-xl shrink-0">📘</span>
-                <div>
-                  <div class="font-bold text-xs leading-tight">อังกฤษพื้นฐาน</div>
-                  <div class="text-[10px] text-sky-500 font-semibold">ม.4</div>
-                </div>
-              </button>
-
-              <button onclick="loadLibrary('ภาษาอังกฤษ ม.5')" class="p-3 bg-sky-50 hover:bg-sky-100 border border-sky-100 rounded-2xl text-sky-900 transition-all flex items-center gap-2.5 text-left shadow-sm active:scale-95">
-                <span class="text-xl shrink-0">📗</span>
-                <div>
-                  <div class="font-bold text-xs leading-tight">อังกฤษพื้นฐาน</div>
-                  <div class="text-[10px] text-sky-500 font-semibold">ม.5</div>
-                </div>
-              </button>
-
-              <button onclick="loadLibrary('ภาษาอังกฤษ ม.6')" class="p-3 bg-sky-50 hover:bg-sky-100 border border-sky-100 rounded-2xl text-sky-900 transition-all flex items-center gap-2.5 text-left shadow-sm active:scale-95">
-                <span class="text-xl shrink-0">📙</span>
-                <div>
-                  <div class="font-bold text-xs leading-tight">อังกฤษพื้นฐาน</div>
-                  <div class="text-[10px] text-sky-500 font-semibold">ม.6</div>
-                </div>
-              </button>
-
-              <button onclick="loadLibrary('การแปลภาษาอังกฤษ')" class="p-3 bg-amber-50 hover:bg-amber-100 border border-amber-100 rounded-2xl text-amber-900 transition-all flex items-center gap-2.5 text-left shadow-sm active:scale-95">
-                <span class="text-xl shrink-0">🌐</span>
-                <div>
-                  <div class="font-bold text-xs leading-tight">การแปลฯ</div>
-                  <div class="text-[10px] text-amber-600 font-semibold">ม.4/2</div>
-                </div>
-              </button>
-
-              <button onclick="loadLibrary('โครงงานภาษาอังกฤษ')" class="p-3 bg-amber-50 hover:bg-amber-100 border border-amber-100 rounded-2xl text-amber-900 transition-all flex items-center gap-2.5 text-left shadow-sm active:scale-95">
-                <span class="text-xl shrink-0">🚀</span>
-                <div>
-                  <div class="font-bold text-xs leading-tight">โครงงานฯ</div>
-                  <div class="text-[10px] text-amber-600 font-semibold">ม.5/2</div>
-                </div>
-              </button>
-
-              <button onclick="loadLibrary('ภาษาอังกฤษเพื่อการสื่อสาร')" class="p-3 bg-amber-50 hover:bg-amber-100 border border-amber-100 rounded-2xl text-amber-900 transition-all flex items-center gap-2.5 text-left shadow-sm active:scale-95">
-                <span class="text-xl shrink-0">🗣️</span>
-                <div>
-                  <div class="font-bold text-xs leading-tight">เพื่อการสื่อสาร</div>
-                  <div class="text-[10px] text-amber-600 font-semibold">ม.6/2</div>
-                </div>
-              </button>
-
-              <button onclick="loadLibrary('มนุษยสัมพันธ์ในการทำงาน')" class="col-span-2 sm:col-span-2 p-3 bg-rose-50 hover:bg-rose-100 border border-rose-100 rounded-2xl text-rose-900 transition-all flex items-center gap-2.5 text-left shadow-sm active:scale-95">
-                <span class="text-xl shrink-0">🤝</span>
-                <div>
-                  <div class="font-bold text-xs leading-tight">มนุษยสัมพันธ์ในการทำงาน</div>
-                  <div class="text-[10px] text-rose-600 font-semibold">เฉพาะ ม.6/1</div>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <!-- หมวด 2: คลังข้อสอบ (1 แถวบนคอม) -->
-          <div class="mb-5">
-            <h3 class="text-purple-700 font-bold text-xs mb-2.5 px-1 flex items-center gap-1.5">📝 คลังข้อสอบ (Examination)</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <button onclick="loadLibrary('ข้อสอบ ONET')" class="p-3 bg-purple-50 hover:bg-purple-100 border border-purple-100 rounded-2xl text-purple-900 font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm active:scale-95">
-                <span class="text-lg">🎯</span>
-                <span>O-NET</span>
-              </button>
-              <button onclick="loadLibrary('ข้อสอบ Alevel')" class="p-3 bg-purple-50 hover:bg-purple-100 border border-purple-100 rounded-2xl text-purple-900 font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm active:scale-95">
-                <span class="text-lg">🎓</span>
-                <span>A-Level</span>
-              </button>
-              <button onclick="loadLibrary('ข้อสอบ TGAT')" class="p-3 bg-purple-50 hover:bg-purple-100 border border-purple-100 rounded-2xl text-purple-900 font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm active:scale-95">
-                <span class="text-lg">⚡</span>
-                <span>TGAT</span>
-              </button>
-              <button onclick="loadLibrary('ข้อสอบ TOEIC')" class="p-3 bg-purple-50 hover:bg-purple-100 border border-purple-100 rounded-2xl text-purple-900 font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm active:scale-95">
-                <span class="text-lg">💼</span>
-                <span>TOEIC</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- หมวด 3: เกมทบทวนบทเรียน & กิจกรรมเพิ่มเติม (1 แถว) -->
-          <div class="mb-5">
-            <h3 class="text-emerald-700 font-bold text-xs mb-2.5 px-1 flex items-center gap-1.5">🎮 เกม & กิจกรรมเสริมทักษะ</h3>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button onclick="loadLibrary('Interactive Games')" class="p-3 bg-emerald-50 hover:bg-emerald-100 border border-emerald-100 rounded-2xl text-emerald-900 transition-all flex items-center gap-2.5 text-left shadow-sm active:scale-95">
-                <span class="text-xl shrink-0">🎮</span>
-                <div>
-                  <div class="font-bold text-xs leading-tight">เกมทบทวนบทเรียน</div>
-                  <div class="text-[10px] text-emerald-600 font-semibold">Interactive Games</div>
-                </div>
-              </button>
-              <button onclick="loadLibrary('กิจกรรมเพิ่มเติม')" class="p-3 bg-teal-50 hover:bg-teal-100 border border-teal-100 rounded-2xl text-teal-900 transition-all flex items-center gap-2.5 text-left shadow-sm active:scale-95">
-                <span class="text-xl shrink-0">✨</span>
-                <div>
-                  <div class="font-bold text-xs leading-tight">กิจกรรมเพิ่มเติม</div>
-                  <div class="text-[10px] text-teal-600 font-semibold">Extra Activities</div>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <div id="libraryList" class="space-y-3 pt-4 border-t border-sky-100">
-            <p class="text-center text-sky-300 text-xs italic">กดเลือกวิชาหรือหมวดหมู่ด้านบนเพื่อเปิดดูเอกสารและใบงานค่ะ</p>
-          </div>
-        </div>
-      </section>
+      <section id="library-screen" class="hidden fade-in space-y-4"><div class="df-shell"><button type="button" onclick="switchTab('terminal')" class="df-back">← Back to Terminal</button><div class="df-hero"><svg class="df-art" viewBox="0 0 640 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dfwall" x2="0" y2="1"><stop stop-color="#dceced"/><stop offset="1" stop-color="#9dbfc3"/></linearGradient></defs><rect width="640" height="260" fill="url(#dfwall)"/><g stroke="#668c98" stroke-width="4"><path d="M0 0H640V182H0Z" fill="#b8d4d8"/><path d="M0 78H640M135 0V182M290 0V182M450 0V182M605 0V182" fill="none"/></g><circle cx="546" cy="47" r="29" fill="#f5dda3"/><path d="M0 140L80 98 157 141 220 111 330 147 430 102 540 145 640 111V182H0Z" fill="#89a9a9"/><path d="M0 183H640V260H0Z" fill="#b0c5c4"/><path d="M0 218H640M100 260l100-77M400 260l-20-77M590 260l-90-77" stroke="#8da9ac" fill="none"/><g stroke="#315568" stroke-width="2.5" stroke-linejoin="round"><path d="M295 70H615V244H295Z" fill="#e7d7b4"/><path d="M308 86H602V230H308Z" fill="#6a9198"/><path d="M308 132H602M308 182H602M455 86V230" stroke="#e5d1ac" stroke-width="7"/><g stroke-width="1.5"><rect x="319" y="105" width="12" height="25" rx="2" fill="#e4c58e"/><path d="M322 108h6" stroke="#315568" opacity=".5"/><rect x="337" y="98" width="14" height="32" rx="2" fill="#8eaba6"/><path d="M340 101h8" stroke="#315568" opacity=".5"/><rect x="359" y="103" width="16" height="27" rx="2" fill="#e5e6d7"/><path d="M362 106h10" stroke="#315568" opacity=".5"/><rect x="379" y="96" width="12" height="34" rx="2" fill="#7096a5"/><path d="M382 99h6" stroke="#315568" opacity=".5"/><rect x="400" y="101" width="14" height="29" rx="2" fill="#c3d9d3"/><path d="M403 104h8" stroke="#315568" opacity=".5"/><rect x="423" y="94" width="16" height="36" rx="2" fill="#e8b6a0"/><path d="M426 97h10" stroke="#315568" opacity=".5"/><rect x="466" y="99" width="12" height="31" rx="2" fill="#e4c58e"/><path d="M469 102h6" stroke="#315568" opacity=".5"/><rect x="485" y="104" width="14" height="26" rx="2" fill="#8eaba6"/><path d="M488 107h8" stroke="#315568" opacity=".5"/><rect x="507" y="97" width="16" height="33" rx="2" fill="#e5e6d7"/><path d="M510 100h10" stroke="#315568" opacity=".5"/><rect x="528" y="102" width="12" height="28" rx="2" fill="#7096a5"/><path d="M531 105h6" stroke="#315568" opacity=".5"/><rect x="550" y="95" width="14" height="35" rx="2" fill="#c3d9d3"/><path d="M553 98h8" stroke="#315568" opacity=".5"/><rect x="574" y="100" width="16" height="30" rx="2" fill="#e8b6a0"/><path d="M577 103h10" stroke="#315568" opacity=".5"/><rect x="319" y="153" width="12" height="28" rx="2" fill="#8eaba6"/><path d="M322 156h6" stroke="#315568" opacity=".5"/><rect x="337" y="146" width="14" height="35" rx="2" fill="#e5e6d7"/><path d="M340 149h8" stroke="#315568" opacity=".5"/><rect x="359" y="151" width="16" height="30" rx="2" fill="#7096a5"/><path d="M362 154h10" stroke="#315568" opacity=".5"/><rect x="379" y="156" width="12" height="25" rx="2" fill="#c3d9d3"/><path d="M382 159h6" stroke="#315568" opacity=".5"/><rect x="400" y="149" width="14" height="32" rx="2" fill="#e8b6a0"/><path d="M403 152h8" stroke="#315568" opacity=".5"/><rect x="423" y="154" width="16" height="27" rx="2" fill="#e4c58e"/><path d="M426 157h10" stroke="#315568" opacity=".5"/><rect x="466" y="147" width="12" height="34" rx="2" fill="#8eaba6"/><path d="M469 150h6" stroke="#315568" opacity=".5"/><rect x="485" y="152" width="14" height="29" rx="2" fill="#e5e6d7"/><path d="M488 155h8" stroke="#315568" opacity=".5"/><rect x="507" y="145" width="16" height="36" rx="2" fill="#7096a5"/><path d="M510 148h10" stroke="#315568" opacity=".5"/><rect x="528" y="150" width="12" height="31" rx="2" fill="#c3d9d3"/><path d="M531 153h6" stroke="#315568" opacity=".5"/><rect x="550" y="155" width="14" height="26" rx="2" fill="#e8b6a0"/><path d="M553 158h8" stroke="#315568" opacity=".5"/><rect x="574" y="148" width="16" height="33" rx="2" fill="#e4c58e"/><path d="M577 151h10" stroke="#315568" opacity=".5"/><rect x="319" y="198" width="12" height="31" rx="2" fill="#e5e6d7"/><path d="M322 201h6" stroke="#315568" opacity=".5"/><rect x="337" y="203" width="14" height="26" rx="2" fill="#7096a5"/><path d="M340 206h8" stroke="#315568" opacity=".5"/><rect x="359" y="196" width="16" height="33" rx="2" fill="#c3d9d3"/><path d="M362 199h10" stroke="#315568" opacity=".5"/><rect x="379" y="201" width="12" height="28" rx="2" fill="#e8b6a0"/><path d="M382 204h6" stroke="#315568" opacity=".5"/><rect x="400" y="194" width="14" height="35" rx="2" fill="#e4c58e"/><path d="M403 197h8" stroke="#315568" opacity=".5"/><rect x="423" y="199" width="16" height="30" rx="2" fill="#8eaba6"/><path d="M426 202h10" stroke="#315568" opacity=".5"/><rect x="466" y="204" width="12" height="25" rx="2" fill="#e5e6d7"/><path d="M469 207h6" stroke="#315568" opacity=".5"/><rect x="485" y="197" width="14" height="32" rx="2" fill="#7096a5"/><path d="M488 200h8" stroke="#315568" opacity=".5"/><rect x="507" y="202" width="16" height="27" rx="2" fill="#c3d9d3"/><path d="M510 205h10" stroke="#315568" opacity=".5"/><rect x="528" y="195" width="12" height="34" rx="2" fill="#e8b6a0"/><path d="M531 198h6" stroke="#315568" opacity=".5"/><rect x="550" y="200" width="14" height="29" rx="2" fill="#e4c58e"/><path d="M553 203h8" stroke="#315568" opacity=".5"/><rect x="574" y="193" width="16" height="36" rx="2" fill="#8eaba6"/><path d="M577 196h10" stroke="#315568" opacity=".5"/></g><rect x="320" y="33" width="271" height="36" rx="5" fill="#214b5e"/><text x="455" y="55" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="3" fill="#f4dfb4" stroke="none">DUTY FREE · BOOKS</text><path d="M258 212h53l-7 33h-39Z" fill="#d0b58b"/><path d="M285 211q-38-20-29-49 29 5 29 49m1 0q-3-43 26-55 8 32-26 55" fill="#80a79a"/><path d="M285 211v-41" fill="none"/><path d="M615 211h24v34h-24" fill="#d0b58b"/></g></svg><div class="df-copy"><div class="df-kicker">— PASSENGER SERVICE · 03</div><h2>Duty Free Library</h2><p>Pick a book. Take your learning further.</p><p lang="th">เลือกสื่อ เติมความรู้ ก่อนออกเดินทาง</p></div></div><div class="df-term"><div><span class="df-eyebrow">CHOOSE YOUR TERMINAL</span><h3>Explore the library</h3><small>เลือกภาคเรียนและหมวดสื่อการเรียนรู้</small></div><div class="df-tabs" role="group" aria-label="ภาคเรียน"><button type="button" id="tab-lib-t1" aria-pressed="false" onclick="setLibraryTerm('1')">Terminal 1 <small>ภาคเรียนที่ 1</small></button><button type="button" id="tab-lib-t2" aria-pressed="true" onclick="setLibraryTerm('2')">Terminal 2 <small>ภาคเรียนที่ 2</small></button></div></div><div class="df-zone courses"><div class="df-zone-head"><span class="df-num">01</span><div><h3>Course Shelves</h3><small>รายวิชาทั้งหมด</small></div><span class="df-zone-tag">SHELF 01</span></div><div class="df-grid"><button type="button" class="df-item" data-category="ภาษาอังกฤษ ม.4" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="27" height="35" rx="3" fill="#87aeb7"/><rect x="12" y="4" width="22" height="35" rx="2" fill="#c6dddc"/><path d="M16 12h13m-13 5h9M12 34h22"/></svg><span class="df-item-copy"><strong>อังกฤษพื้นฐาน</strong><small>ม.4 · Core English</small></span><span class="df-arrow" aria-hidden="true">→</span></button><button type="button" class="df-item" data-category="ภาษาอังกฤษ ม.5" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="27" height="35" rx="3" fill="#87aeb7"/><rect x="12" y="4" width="22" height="35" rx="2" fill="#c6dddc"/><path d="M16 12h13m-13 5h9M12 34h22"/></svg><span class="df-item-copy"><strong>อังกฤษพื้นฐาน</strong><small>ม.5 · Core English</small></span><span class="df-arrow" aria-hidden="true">→</span></button><button type="button" class="df-item" data-category="ภาษาอังกฤษ ม.6" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="27" height="35" rx="3" fill="#87aeb7"/><rect x="12" y="4" width="22" height="35" rx="2" fill="#c6dddc"/><path d="M16 12h13m-13 5h9M12 34h22"/></svg><span class="df-item-copy"><strong>อังกฤษพื้นฐาน</strong><small>ม.6 · Core English</small></span><span class="df-arrow" aria-hidden="true">→</span></button><button type="button" class="df-item" data-category="การแปลภาษาอังกฤษ" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="15" fill="#c2d9d6"/><ellipse cx="21" cy="21" rx="7" ry="15"/><path d="M6 21h30M9 14h24M9 28h24"/></svg><span class="df-item-copy"><strong>การแปลภาษาอังกฤษ</strong><small>ม.4/2 · Translation</small></span><span class="df-arrow" aria-hidden="true">→</span></button><button type="button" class="df-item" data-category="โครงงานภาษาอังกฤษ" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="27" height="33" rx="4" fill="#e8d2a5"/><path d="M15 15h13m-13 6h13m-13 6h8"/><path d="m29 31 9-9 4 4-9 9-5 1Z" fill="#87aba6"/></svg><span class="df-item-copy"><strong>โครงงานภาษาอังกฤษ</strong><small>ม.5/2 · Project</small></span><span class="df-arrow" aria-hidden="true">→</span></button><button type="button" class="df-item" data-category="ภาษาอังกฤษเพื่อการสื่อสาร" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h27v19H17l-8 6v-6H5Z" fill="#b9d6da"/><path d="M20 17h18v17h-5v5l-7-5h-6" fill="#e6d2ab"/><path d="M11 15h14m-14 5h9"/></svg><span class="df-item-copy"><strong>ภาษาอังกฤษเพื่อการสื่อสาร</strong><small>ม.6/2 · Communication</small></span><span class="df-arrow" aria-hidden="true">→</span></button><button type="button" class="df-item" data-category="มนุษยสัมพันธ์ในการทำงาน" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="13" r="6" fill="#e6c99b"/><circle cx="30" cy="13" r="6" fill="#b6d3cd"/><path d="M4 35v-6a10 10 0 0 1 20 0v6Zm18 0v-6a10 10 0 0 1 20 0v6Z" fill="#92b5b0"/></svg><span class="df-item-copy"><strong>มนุษยสัมพันธ์ในการทำงาน</strong><small>ม.6/1 · Human Relations</small></span><span class="df-arrow" aria-hidden="true">→</span></button></div></div><div class="df-zone exam"><div class="df-zone-head"><span class="df-num">02</span><div><h3>Exam Corner</h3><small>คลังข้อสอบ</small></div><span class="df-zone-tag">SHELF 02</span></div><div class="df-grid"><button type="button" class="df-item" data-category="ข้อสอบ ONET" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="25" height="33" rx="4" fill="#e8dfef"/><path d="m15 16 3 3 5-6m-8 12 3 3 5-6m3-5h5m-5 10h5"/></svg><span class="df-item-copy"><strong>O-NET</strong><small>คลังข้อสอบ</small></span><span class="df-arrow" aria-hidden="true">→</span></button><button type="button" class="df-item" data-category="ข้อสอบ Alevel" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="25" height="33" rx="4" fill="#e8dfef"/><path d="m15 16 3 3 5-6m-8 12 3 3 5-6m3-5h5m-5 10h5"/></svg><span class="df-item-copy"><strong>A-Level</strong><small>คลังข้อสอบ</small></span><span class="df-arrow" aria-hidden="true">→</span></button><button type="button" class="df-item" data-category="ข้อสอบ TGAT" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="25" height="33" rx="4" fill="#e8dfef"/><path d="m15 16 3 3 5-6m-8 12 3 3 5-6m3-5h5m-5 10h5"/></svg><span class="df-item-copy"><strong>TGAT</strong><small>คลังข้อสอบ</small></span><span class="df-arrow" aria-hidden="true">→</span></button><button type="button" class="df-item" data-category="ข้อสอบ TOEIC" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="25" height="33" rx="4" fill="#e8dfef"/><path d="m15 16 3 3 5-6m-8 12 3 3 5-6m3-5h5m-5 10h5"/></svg><span class="df-item-copy"><strong>TOEIC</strong><small>คลังข้อสอบ</small></span><span class="df-arrow" aria-hidden="true">→</span></button></div></div><div class="df-zone play"><div class="df-zone-head"><span class="df-num">03</span><div><h3>Explore & Play</h3><small>เกมและกิจกรรมเสริมทักษะ</small></div><span class="df-zone-tag">SHELF 03</span></div><div class="df-grid"><button type="button" class="df-item" data-category="Interactive Games" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13h20q6 0 9 17 1 8-5 6l-8-7H16l-8 7q-6 2-5-6 3-17 9-17Z" fill="#a9ccc0"/><path d="M11 21h10m-5-5v10m14-6h1m5 5h1"/></svg><span class="df-item-copy"><strong>เกมทบทวนบทเรียน</strong><small>Interactive Games</small></span><span class="df-arrow" aria-hidden="true">→</span></button><button type="button" class="df-item" data-category="กิจกรรมเพิ่มเติม" aria-pressed="false" onclick="loadLibrary(this.dataset.category)"><svg viewBox="0 0 44 44" class="df-icon" aria-hidden="true" fill="none" stroke="#315b6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3 5 12 13 1-10 9 3 13-11-7-11 7 3-13L4 16l13-1Z" fill="#ead19b"/></svg><span class="df-item-copy"><strong>กิจกรรมเพิ่มเติม</strong><small>Extra Activities</small></span><span class="df-arrow" aria-hidden="true">→</span></button></div></div><div class="df-results"><div class="df-zone-head"><span class="df-num">↗</span><div><h3>Selected Collection</h3><small id="df-selection">Terminal 2 · เลือกหมวดที่ต้องการ</small></div><span id="df-count" class="df-zone-tag" aria-live="polite"></span></div><div id="libraryList" aria-live="polite"><div class="df-empty"><strong>Ready to explore?</strong><span>เลือกวิชาหรือหมวดด้านบนเพื่อเปิดดูสื่อการเรียนรู้</span></div></div></div><div class="df-foot"><span>PLAB-PORT · DUTY FREE LIBRARY</span><span>Read · Discover · Grow</span></div></div></section>
 
       <!-- SCREEN 6: FLIGHT PLAN (ครบทั้ง 7 วิชา พร้อมชื่อภาษาไทยกำกับ) -->
       <section id="flightplan-screen" class="hidden fade-in space-y-4">
@@ -1237,51 +1138,47 @@ button,input,select,textarea{font-family:inherit}
       document.getElementById('uploadBtn').textContent = 'Load Luggage'; syncLuggageVerification();
     }
 
-    function setLibraryTerm(term) {
-      currentLibraryTerm = term;
-      const btn1 = document.getElementById('tab-lib-t1');
-      const btn2 = document.getElementById('tab-lib-t2');
-      if (term === '1') {
-        btn1.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition-all';
-        btn2.className = 'flex-1 py-2 rounded-xl text-xs font-bold text-sky-600 transition-all';
-      } else {
-        btn2.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition-all';
-        btn1.className = 'flex-1 py-2 rounded-xl text-xs font-bold text-sky-600 transition-all';
-      }
-      document.getElementById('libraryList').innerHTML = '<p class="text-center text-sky-300 text-xs italic">กดเลือกวิชาหรือหมวดหมู่ด้านบนเพื่อเปิดดูเอกสารของ Terminal ' + term + ' ค่ะ</p>';
+    let dfRequest = 0;
+    function dfState(title, message, retry) {
+      const panel = document.createElement('div'); panel.className = 'df-empty';
+      const head = document.createElement('strong'); head.textContent = title;
+      const body = document.createElement('span'); body.textContent = message;
+      panel.append(head, body);
+      if (retry) { const b = document.createElement('button'); b.type='button'; b.textContent='ลองอีกครั้ง · Retry'; b.onclick=retry; panel.append(b); }
+      document.getElementById('libraryList').replaceChildren(panel);
     }
-
+    function setLibraryTerm(term) {
+      currentLibraryTerm = String(term); ++dfRequest;
+      ['1','2'].forEach(t=>document.getElementById('tab-lib-t'+t).setAttribute('aria-pressed', String(t===currentLibraryTerm)));
+      document.querySelectorAll('#library-screen .df-item').forEach(b=>b.setAttribute('aria-pressed','false'));
+      document.getElementById('df-selection').textContent='Terminal '+term+' · เลือกหมวดที่ต้องการ';
+      document.getElementById('df-count').textContent='';
+      dfState('Ready to explore?', 'เลือกวิชาหรือหมวดด้านบนเพื่อเปิดดูสื่อการเรียนรู้');
+    }
     async function loadLibrary(subjectId) {
-      const container = document.getElementById('libraryList');
-      container.innerHTML = '<p class="text-center py-10 text-sky-400 animate-pulse">Checking cargo for ' + subjectId + ' (Terminal ' + currentLibraryTerm + ')...</p>';
+      const request=++dfRequest, term=currentLibraryTerm;
+      const container=document.getElementById('libraryList');
+      document.querySelectorAll('#library-screen .df-item').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===subjectId)));
+      document.getElementById('df-selection').textContent='Terminal '+term+' · '+subjectId;
+      document.getElementById('df-count').textContent='';
+      dfState('Opening the shelf…','กำลังโหลดสื่อการเรียนรู้');
+      let timer;
       try {
-        const files = await callGas('getLibraryFiles', [subjectId, currentLibraryTerm]);
-        if (!files || files.length === 0) {
-          container.innerHTML = '<p class="text-center py-10 text-sky-300 italic">No items found for "' + subjectId + '" in Terminal ' + currentLibraryTerm + '.</p>';
-          return;
+        const files=await Promise.race([callGas('getLibraryFiles',[subjectId,term]),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),25000);})]);
+        if(request!==dfRequest) return;
+        if(!Array.isArray(files)) throw new Error('invalid response');
+        if(!files.length){dfState('Nothing on this shelf yet','ยังไม่มีสื่อในหมวดนี้สำหรับภาคเรียนที่เลือก');return;}
+        container.replaceChildren();
+        document.getElementById('df-count').textContent=files.length+' ITEMS';
+        for(const file of files){
+          const row=document.createElement('div');row.className='df-file';
+          const info=document.createElement('div');const title=document.createElement('strong');title.textContent=String(file.title||'Learning material');
+          const type=document.createElement('small');type.textContent=file.type==='QUIZ'?'Test & Quiz':file.type==='GAME'?'Interactive Game':'Worksheet / Material';info.append(title,type);row.append(info);
+          try{const url=new URL(file.link);if(!['https:','http:'].includes(url.protocol))throw new Error('invalid link');const link=document.createElement('a');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open ↗';row.append(link);}catch{const bad=document.createElement('small');bad.textContent='ลิงก์ไม่พร้อมใช้งาน';row.append(bad);}
+          container.append(row);
         }
-        container.innerHTML = '';
-        files.forEach(file => {
-          let fileIcon = '📄';
-          let labelText = 'Worksheet / Material';
-          if (file.type === 'QUIZ') { fileIcon = '📝'; labelText = 'Test & Quiz'; }
-          else if (file.type === 'GAME') { fileIcon = '🎮'; labelText = 'Interactive Game'; }
-
-          container.innerHTML += `
-            <div class="p-5 bg-white border border-sky-50 rounded-3xl shadow-sm flex items-center justify-between">
-              <div class="flex items-center">
-                <div class="w-10 h-10 bg-sky-50 rounded-xl flex items-center justify-center mr-4 text-xl">${fileIcon}</div>
-                <div>
-                  <p class="font-bold text-sky-900 text-sm leading-tight">${file.title}</p>
-                  <p class="text-[10px] text-sky-400 uppercase font-bold mt-1">${labelText}</p>
-                </div>
-              </div>
-              <a href="${file.link}" target="_blank" class="bg-sky-600 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-md hover:bg-sky-700 transition-all">Open</a>
-            </div>`;
-        });
-      } catch (err) {
-        container.innerHTML = '<p class="text-center py-10 text-rose-500">เกิดข้อผิดพลาด: ' + err.message + '</p>';
-      }
+      }catch(err){if(request===dfRequest)dfState('Library temporarily unavailable',err.message==='timeout'?'ระบบตอบสนองช้ากว่าปกติ กรุณาลองใหม่':'ไม่สามารถโหลดสื่อได้ กรุณาลองใหม่หรือติดต่อคุณครู',()=>loadLibrary(subjectId));}
+      finally{clearTimeout(timer);}
     }
 
     async function loadLoungePosts() {
